@@ -280,6 +280,8 @@ function setAdv(n){if(n==advN)return;advN=n;$$('#alist li').forEach((li,i)=>li.c
 
 /* ---------- сценарий по скроллу ---------- */
 const hdr=$('#hdr');
+// доля прокрутки первого экрана: по ней шапка понимает, что уже вышло главное сообщение «ПРО продукт»
+let heroK=()=>1;
 if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  ScrollTrigger.config({ignoreMobileResize:true});
@@ -306,6 +308,7 @@ if(window.gsap&&window.ScrollTrigger){
   .fromTo('#arc',{opacity:1},{opacity:.3,duration:.3},.02)
   .to('#hb',{opacity:1,pointerEvents:'auto',duration:.01},.5).fromTo('#hb .col>*',{y:36,opacity:0},{y:0,opacity:1,stagger:.055,duration:.3,ease:'power2.out'},.5)
   .to({},{duration:.1});
+ heroK=()=>{const s=heroTL.scrollTrigger;return clamp((scrollY-s.start)/Math.max(1,s.end-s.start),0,1)};
  ScrollTrigger.create({start:()=>innerHeight*1.4,end:'max',onToggle:s=>s.isActive&&hdr.classList.add('showlogo')});
  // «Проблема и решение»: карточка поднимается, растёт и раскрывается на весь экран
  const c0='inset(34% 21% 6% 21% round 24px)',c1='inset(15% 11% 11% 11% round 24px)';
@@ -355,8 +358,11 @@ if(window.gsap&&window.ScrollTrigger){
 }else{$$('.reveal,.stagger>*').forEach(e=>e.style.opacity=1);$$('#alist li').forEach(li=>li.classList.add('on'));$('#hb').style.opacity=1;$$('.step')[0].classList.add('on')}
 
 /* ---------- шапка: светлая на белых секциях, активный пункт, кнопка на телефоне ---------- */
-const SECS=$$('main section'),NAV=$$('.nav a'),FB=$('#fbuy');let lastY=-1,lastSec=null;
-function navSync(){if(scrollY==lastY)return;lastY=scrollY;FB.classList.toggle('show',scrollY>innerHeight*(MOB?1.6:1.36));const y=MOB?30:40,sec=SECS.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(!sec||sec==lastSec)return;lastSec=sec;hdr.classList.toggle('onlight',sec.classList.contains('light'));NAV.forEach(a=>a.classList.toggle('on',a.dataset.g==sec.dataset.g&&sec.id!='hero'))}
+const SECS=$$('main section'),NAV=$$('.nav a'),FB=$('#fbuy');let lastY=-1,lastKey=null;
+function navSync(){if(scrollY==lastY)return;lastY=scrollY;FB.classList.toggle('show',scrollY>innerHeight*(MOB?1.6:1.36));const y=MOB?30:40,sec=SECS.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(!sec)return;
+ // на заставке с большим логотипом ничего не подчёркнуто; «ПРО продукт» подчёркивается, когда вышло главное сообщение
+ const g=sec.id=='hero'&&heroK()<=.5?'':sec.dataset.g,key=sec.id+'|'+g;if(key==lastKey)return;lastKey=key;
+ hdr.classList.toggle('onlight',sec.classList.contains('light'));NAV.forEach(a=>a.classList.toggle('on',a.dataset.g==g))}
 
 /* ---------- цикл ---------- */
 const t0=performance.now();
