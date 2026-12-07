@@ -263,6 +263,12 @@ const POSE=MOB?{
 };
 const off=(p,dy,o)=>Object.assign({},p,{y:p.y+dy},o||{});
 let anchors=[];
+// первый экран: упаковка стоит над плашкой большого логотипа и не заходит на буквы при любой форме окна
+const HERO_GAP=.012;
+function fitHero(){if(MOB)return;const big=$('#biglogo'),ha=$('#ha'),W=innerWidth,H=innerHeight;if(!big.offsetWidth)return;
+ const edge=(ha.offsetTop+big.offsetTop+(parseFloat(getComputedStyle(big,'::before').top)||0))/H,bot=edge-HERO_GAP,s=clamp(bot-$('#hdr').offsetHeight/H-.05,.3,.495),x=(ha.offsetLeft+big.offsetLeft+big.offsetWidth/2)/W-.5075;
+ Object.assign(POSE.hero0,{x,y:.5-bot+s/2,s,ry:Math.atan(-x*5.359*W/H/10)})}
+fitHero();addEventListener('resize',fitHero);
 const top=el=>el.getBoundingClientRect().top+scrollY;
 function poseAt(y){const A=anchors;if(!A.length)return POSE.hero0;if(y<=A[0][0])return A[0][1];
  for(let i=1;i<A.length;i++){const[a,pa]=A[i-1],[b,pb,lin]=A[i];if(y<=b){let k=(y-a)/Math.max(1,b-a);if(!lin)k=k*k*(3-2*k);const o={};for(const n in pa)o[n]=pa[n]+(pb[n]-pa[n])*k;return o}}
@@ -340,7 +346,7 @@ if(window.gsap&&window.ScrollTrigger){
  const n40=$('#n40'),cnt={v:0};gsap.to(cnt,{v:40,duration:1.4,ease:'power2.out',onUpdate:()=>n40.textContent=Math.round(cnt.v),scrollTrigger:{trigger:n40,start:'top 88%'}});
  ScrollTrigger.create({trigger:'#bars',start:'top 80%',once:true,onEnter:()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')});
  // якоря позы упаковки
- function buildAnchors(){const P=POSE,h=innerHeight,st=id=>ScrollTrigger.getAll().find(s=>s.pin&&s.trigger&&s.trigger.id==id),hS=st('hero'),kS=st('comp'),aS=appST,
+ function buildAnchors(){fitHero();const P=POSE,h=innerHeight,st=id=>ScrollTrigger.getAll().find(s=>s.pin&&s.trigger&&s.trigger.id==id),hS=st('hero'),kS=st('comp'),aS=appST,
    at=(s,k)=>s.start+(s.end-s.start)*k,gone=p=>Object.assign({},p,{op:0}),max=ScrollTrigger.maxScroll(window);
   const A=[[0,P.hero0],[at(hS,.06),P.hero0],[at(hS,.72),P.hero1],[hS.end,P.hero1],[hS.end+h,off(P.hero1,1),1],[hS.end+h+2,off(P.hero1,1,{op:0})]];
   if(MOB)A.push([kS.start-h*.3,gone(P.comp0)],[at(kS,.12),P.comp0]);
