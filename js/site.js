@@ -119,7 +119,7 @@ buildCmp();let cmpRT;addEventListener('resize',()=>{clearTimeout(cmpRT);cmpRT=se
 let has3D=!!window.THREE;
 try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))has3D=false}catch(e){has3D=false}
 if(!has3D)document.documentElement.classList.add('no3d');
-const S={x:-1,y:.08,s:.52,ry:.5,rx:0,box:1,mol:0,pod:0,pad:0,op:1},T={...S};
+const S={x:-1,y:.08,s:.52,ry:.5,rx:0,rz:0,box:1,mol:0,pod:0,pad:0,op:1},T={...S};
 let render3D=()=>{};
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 function threadsArt(g,x,y,w,h,n,seed,k){const R=rng(seed),cols=['#ffffff','#8ea0ff','#4a5bd0','#3443b8','#c9d3ff','#5f73e6','#ffffff'];g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
@@ -136,7 +136,12 @@ async function init3D(){
  const R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});
  R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,10);
- scene.add(new THREE.HemisphereLight(0xe6ecff,0x232b66,1.55));
+ scene.add(new THREE.HemisphereLight(0xe6ecff,0x232b66,1.15));
+ // окружение для бликов на флаконе, колпачке и золотых сферах
+ {const pm=new THREE.PMREMGenerator(R),es=new THREE.Scene();es.add(new THREE.Mesh(new THREE.SphereGeometry(30,32,16),new THREE.MeshBasicMaterial({color:0x10184a,side:THREE.BackSide})));
+  const lamp=(c,k,x,y,z,w,h)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+  lamp(0xffffff,5,7,9,9,9,6);lamp(0x9db4ff,3.2,-12,3,3,5,14);lamp(0xffffff,2.2,-3,-1,13,3,7);lamp(0xffe2b0,2,10,-4,-6,6,6);
+  scene.environment=pm.fromScene(es,.03).texture;pm.dispose()}
  const key=new THREE.DirectionalLight(0xffffff,2.1);key.position.set(3,4,7);scene.add(key);
  const rim=new THREE.DirectionalLight(0x7f9bff,2.2);rim.position.set(-5,2,-4);scene.add(rim);
  const fill=new THREE.DirectionalLight(0xffffff,.7);fill.position.set(-4,1,6);scene.add(fill);
@@ -171,7 +176,7 @@ async function init3D(){
   g.fillStyle='#fff';g.fillRect(w*.03,h*.1,w*.19,h*.72);g.fillStyle='#1b2256';g.font=F(800,22);g.fillText('ЛОСЬОН МИНОКСИПРО ГЛЕНМАРК',w*.04,h*.16);g.font=F(500,19);let y2=para(g,'Косметическое средство. Только для наружного применения. Хранить при температуре не выше + 30 °C, в недоступном для детей месте. Избегать попадания в глаза.',w*.04,h*.21,w*.17,25);g.font=F(800,42);g.fillText('EAC',w*.04,h*.72);g.font=F(500,19);g.fillText('60 мл  ·  партия / годен до: см. на упаковке',w*.04,h*.78);
   g.fillStyle='#fff';g.fillRect(0,h*.905,w,h*.1);glenmark(g,w*.5+22,h*.972,36)});
  const pack=new THREE.Group(),inner=new THREE.Group();pack.add(inner);scene.add(pack);
- const M=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.5,metalness:0},o));
+ const M=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.5,metalness:0,envMapIntensity:.55},o));
  const box=new THREE.Mesh(new THREE.BoxGeometry(.74,2.35,.74),[M({map:side2}),M({map:side}),M({map:topT}),M({color:0x17193f}),M({map:frontT,roughness:.42}),M({map:frontT})]);
  box.position.set(-.42,1.175,-.12);box.rotation.y=.68;inner.add(box);
  const bottle=new THREE.Group();inner.add(bottle);
@@ -179,7 +184,7 @@ async function init3D(){
  const liq=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[.3,0],[.34,.035],[.35,.1],[.35,1.667],[0,1.667]]),72),new THREE.MeshPhysicalMaterial({color:0xd2bf97,roughness:.32,clearcoat:.55,clearcoatRoughness:.25}));
  const glass=new THREE.Mesh(new THREE.LatheGeometry(V([[.352,1.6],[.352,1.866],[.31,1.975],[.2,2.05],[.14,2.08],[.14,2.11]]),72),new THREE.MeshPhysicalMaterial({color:0xb4c2ea,roughness:.12,transparent:true,opacity:.5,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.356,.356,.983,72,1,true,Math.PI,Math.PI*2),M({map:label,roughness:.38}));lab.position.y=.8275;
- const white=M({color:0xf7f8fc,roughness:.35});
+ const white=M({color:0xf7f8fc,roughness:.22,envMapIntensity:.9});
  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.176,.176,.15,48),white);collar.position.y=2.165;
  const head=new THREE.Mesh(new THREE.CylinderGeometry(.118,.122,.35,48),white);head.position.y=2.415;
  const noz=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.03,16),M({color:0x2a2f45}));noz.rotation.z=Math.PI/2;noz.position.set(-.112,2.49,.04);
@@ -193,7 +198,7 @@ async function init3D(){
  const pad=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({map:radial('rgba(120,160,255,.55)','rgba(90,130,255,0)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pad.rotation.x=-Math.PI/2;pad.position.y=-1.3;pack.add(pad);
  // молекулы и золотые сферы
  const mol=new THREE.Group();pack.add(mol);
- const gold=M({color:0xc9a050,metalness:.85,roughness:.28}),atom=M({color:0xeef2ff,roughness:.2,metalness:.1}),sg=new THREE.SphereGeometry(1,32,24);
+ const gold=M({color:0xd9a94e,metalness:1,roughness:.2,envMapIntensity:1.5}),atom=M({color:0xeef2ff,roughness:.15,metalness:.1,envMapIntensity:1}),sg=new THREE.SphereGeometry(1,32,24);
  [[-1.25,.75,.2,.085],[1.35,.95,.1,.1],[1.15,-.5,.3,.07],[-1.05,-.78,.3,.06],[.75,1.42,-.2,.065],[-.62,1.3,.3,.05],[1.62,.1,-.2,.08],[-1.58,.05,-.2,.075],[.55,-1.02,.35,.045]].forEach(p=>{const m=new THREE.Mesh(sg,gold);m.position.set(p[0],p[1],p[2]);m.scale.setScalar(p[3]);m.userData.b=p[1];mol.add(m)});
  const stick=new THREE.CylinderGeometry(.011,.011,1,8),up=new THREE.Vector3(0,1,0);
  [[-1.32,1.2,-.1],[1.48,1.4,-.2],[1.55,-.78,0],[-1.42,-.38,.1],[-.92,.32,.2],[1.02,.3,.2]].forEach((c,j)=>{const gm=new THREE.Group(),pts=[...Array(5)].map((_,i)=>new THREE.Vector3(Math.cos(i*1.256)*.16,Math.sin(i*1.256)*.16,(i%2)*.05));pts.push(new THREE.Vector3(.34,.21,0));
@@ -205,7 +210,7 @@ async function init3D(){
   const vis=S.op>.01;pack.visible=vis;if(!vis){R.render(scene,cam);return}
   const sc=Math.max(.001,S.s*vh/2.6*S.op);
   pack.position.set(S.x*vw,S.y*vh+Math.sin(t*1.1)*.012*sc,0);pack.scale.setScalar(sc);
-  pack.rotation.set(S.rx+sy2*.1,S.ry+sx*.45,0);
+  pack.rotation.set(S.rx+sy2*.1,S.ry+sx*.45,S.rz+Math.sin(t*.7)*.014*(1-S.pod));
   box.visible=S.box>.02;box.scale.setScalar(Math.max(.001,S.box));box.position.set(-(.2+.22*S.box),1.175*S.box,-.12);bottle.position.x=.42*S.box;bottle.position.z=.22*S.box;
   pod.visible=S.pod>.02;pod.scale.set(S.pod,1,S.pod);
   pad.visible=S.pad>.02;pad.material.opacity=S.pad;
@@ -215,11 +220,11 @@ async function init3D(){
 }
 
 /* ---------- позы упаковки по скроллу ---------- */
-const P0={rx:0,box:1,mol:0,pod:0,pad:0,op:1};
+const P0={rx:0,rz:0,box:1,mol:0,pod:0,pad:0,op:1};
 const mk=o=>Object.assign({},P0,o);
 const POSE=MOB?{
- hero0:mk({x:.05,y:.2,s:.4,ry:0}),
- hero1:mk({x:.03,y:.29,s:.3,ry:-.2,mol:.75}),
+ hero0:mk({x:.04,y:.225,s:.4,ry:0}),
+ hero1:mk({x:.03,y:.235,s:.36,ry:-.2,rz:-.05,mol:.8}),
  compIn:mk({x:.25,y:-1.2,s:2,ry:.1}),
  comp0:mk({x:0,y:.36,s:2,ry:0,box:0,mol:0}),
  compMid:mk({x:0,y:.2,s:1.1,ry:3.3,box:0,mol:.5}),
@@ -229,10 +234,10 @@ const POSE=MOB?{
  app3:mk({x:.03,y:.285,s:.27,ry:.75})
 }:{
  hero0:mk({x:-.285,y:.085,s:.52,ry:0}),
- hero1:mk({x:.16,y:-.01,s:.74,ry:-.22,mol:.85}),
- compIn:mk({x:.295,y:.3,s:2.3,ry:.1,box:.45}),
+ hero1:mk({x:.16,y:-.01,s:.74,ry:-.22,rz:-.07,rx:.04,mol:.85}),
+ compIn:mk({x:.295,y:.3,s:2.3,ry:.1,rz:.05,box:.45}),
  comp0:mk({x:.13,y:.44,s:2.5,ry:0,box:0,mol:0}),
- compMid:mk({x:.06,y:.16,s:1.35,ry:3.3,box:0,mol:.7}),
+ compMid:mk({x:.06,y:.16,s:1.35,ry:3.3,rz:-.06,box:0,mol:.7}),
  comp1:mk({x:0,y:-.125,s:.56,ry:6.283,box:0,mol:1}),
  app1:mk({x:-.27,y:.02,s:.72,ry:0}),
  app2:mk({x:-.27,y:.02,s:.72,ry:-.35}),
@@ -264,6 +269,9 @@ const hdr=$('#hdr');
 if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  ScrollTrigger.config({ignoreMobileResize:true});
+ // плавный скролл с инерцией, как на референсах (только десктоп)
+ if(window.Lenis&&!MOB&&!RM){const lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const pin=el.parentElement.classList.contains('pin-spacer')?el.parentElement:el;lenis.scrollTo(pin,{offset:id=='#buy'?0:-1,duration:1.4})}))}
  const big=$('#biglogo'),hlogo=$('#hdr .logo'),ha=$('#ha');
  // вступление
  if(!RM){gsap.from('#biglogo img',{y:60,opacity:0,duration:1.1,ease:'power3.out',delay:.2});}
@@ -272,7 +280,8 @@ if(window.gsap&&window.ScrollTrigger){
  const heroTL=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=130%',pin:true,scrub:.5,invalidateOnRefresh:true,onUpdate:s=>hdr.classList.toggle('showlogo',s.progress>.5)}});
  heroTL.to(big,{x:()=>flip().x,y:()=>flip().y,scale:()=>flip().s,ease:'power2.inOut',duration:.52},0)
   .to(big,{opacity:.5,duration:.3},.06).to(big,{opacity:0,duration:.06},.5)
-  .to('.h-a .tr,.h-a .mtag',{opacity:0,y:-40,duration:.25},0).to('.h-a .br,#shint',{opacity:0,y:-24,duration:.25},.03)
+  .fromTo('.h-a .tr,.h-a .mtag',{opacity:1,y:0},{opacity:0,y:-40,duration:.25},0).fromTo('.h-a .br',{opacity:1,y:0},{opacity:0,y:-24,duration:.25},.03).to('#shint',{opacity:0,duration:.2},.03)
+  .fromTo('#hbg .bg',{scale:1},{scale:1.16,ease:'none',duration:1},0)
   .to('#hbg',{opacity:.3,duration:.35},.1).to('#hbg',{opacity:1,duration:.4},.55)
   .to('#arc',{opacity:1,duration:.4},.55)
   .to('#hb',{opacity:1,pointerEvents:'auto',duration:.01},.5).fromTo('#hb .col>*',{y:36,opacity:0},{y:0,opacity:1,stagger:.055,duration:.3,ease:'power2.out'},.5)
