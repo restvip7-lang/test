@@ -237,7 +237,7 @@ const P0={rx:0,rz:0,box:1,mol:0,pod:0,pad:0,op:1};
 const mk=o=>Object.assign({},P0,o);
 const POSE=MOB?{
  hero0:mk({x:0,y:.222,s:.362,ry:.05}),
- hero1:mk({x:0,y:.25,s:.34,ry:-.38,rz:0,mol:1}),
+ hero1:mk({x:0,y:.258,s:.34,ry:-.38,rz:0,mol:1}),
  compIn:mk({x:.25,y:-1.2,s:2,ry:.1}),
  comp0:mk({x:0,y:.36,s:2,ry:0,box:0,mol:0}),
  compMid:mk({x:0,y:.2,s:1.1,ry:3.3,box:0,mol:.5}),
@@ -284,8 +284,14 @@ if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  ScrollTrigger.config({ignoreMobileResize:true});
  // плавный скролл с инерцией, как на референсах (только десктоп)
- if(window.Lenis&&!MOB&&!RM){const lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
-  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();const pin=el.parentElement.classList.contains('pin-spacer')?el.parentElement:el;lenis.scrollTo(pin,{offset:id=='#buy'?0:-1,duration:1.4})}))}
+ let lenis=null;
+ if(window.Lenis&&!MOB&&!RM){lenis=new Lenis({duration:1.1,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ // переход по ссылкам: закреплённый экран открывается сразу в готовом виде (заголовок и карточки), а не с начала своей анимации
+ const LAND={hero:.95,comp:MOB?.7:.9,app:.12,benefits:.7};
+ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=document.querySelector(id);if(!el)return;e.preventDefault();
+  const st=ScrollTrigger.getAll().find(s=>s.pin&&s.trigger==el),k=el.id=='hero'&&!a.closest('.nav,#menu')?0:LAND[el.id]||0,pin=el.parentElement.classList.contains('pin-spacer')?el.parentElement:el;
+  const y=Math.max(0,Math.round(st&&k?st.start+(st.end-st.start)*k:pin.getBoundingClientRect().top+scrollY-(id=='#buy'?0:1)));
+  if(lenis)lenis.scrollTo(y,{duration:1.4});else window.scrollTo({top:y,behavior:RM?'auto':'smooth'})}));
  const big=$('#biglogo'),hlogo=$('#hdr .logo'),ha=$('#ha');
  // вступление
  if(!RM){gsap.from('#biglogo img',{y:60,opacity:0,duration:1.1,ease:'power3.out',delay:.2});}
