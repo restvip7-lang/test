@@ -3,343 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>МиноксиПРО Гленмарк</title>
+<title>МиноксиПРО Гленмарк — лосьон для активации действия миноксидила</title>
 <meta name="claude:search" content="Тестовая версия промо-сайта лосьона МиноксиПРО Гленмарк: лонгрид со скролл-анимациями и 3D-упаковкой. Экраны о продукте, механизме, компонентах, применении в три шага, онлайн-диагностика, преимущества, FAQ, словарь, статьи и блок «Где купить» с шестью площадками. Тёмно-синяя премиальная подача с нитями и золотыми акцентами.">
 <meta name="description" content="МиноксиПРО Гленмарк — лосьон для активации действия и повышения эффективности миноксидила. Наносится за 10 минут до миноксидила. Косметическое средство, не является лекарственным средством.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="МиноксиПРО Гленмарк — активация действия миноксидила">
+<meta property="og:description" content="Лосьон для активации действия и повышения эффективности миноксидила. Косметическое средство, не является лекарственным средством.">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://test-rho-rouge-20.vercel.app/">
+<meta property="og:url" content="https://test-rho-rouge-20.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","name":"Гленмарк","url":"https://example.com/"},
-{"@type":"Product","name":"МиноксиПРО Гленмарк","description":"Лосьон для активации действия и повышения эффективности миноксидила, 60 мл. Косметическое средство, не является лекарственным средством.","brand":{"@type":"Brand","name":"Гленмарк"}},
+{"@type":"Organization","@id":"#org","name":"Гленмарк"},
+{"@type":"Product","name":"МиноксиПРО Гленмарк","category":"Косметическое средство","description":"Лосьон для активации действия и повышения эффективности миноксидила, 60 мл. Наносится на кожу головы за 10 минут до миноксидила. Косметическое средство, не является лекарственным средством.","brand":{"@type":"Brand","name":"Гленмарк"},"manufacturer":{"@id":"#org"},"size":"60 мл"},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Можно ли использовать МиноксиПРО Гленмарк вместо миноксидила?","acceptedAnswer":{"@type":"Answer","text":"Нет. МиноксиПРО Гленмарк не является лекарственным средством и предназначен для применения перед нанесением миноксидила."}},
-{"@type":"Question","name":"Является ли МиноксиПРО Гленмарк лекарственным средством?","acceptedAnswer":{"@type":"Answer","text":"Нет, это косметическое средство. Оно не является лекарственным средством и не заменяет миноксидил."}}]}]}
+{"@type":"Question","name":"Можно ли использовать МиноксиПРО Гленмарк вместо миноксидила?","acceptedAnswer":{"@type":"Answer","text":"МиноксиПРО Гленмарк не является лекарственным средством и предназначен для применения перед нанесением миноксидила."}},
+{"@type":"Question","name":"Является ли МиноксиПРО Гленмарк лекарственным средством?","acceptedAnswer":{"@type":"Answer","text":"Нет. Это косметическое средство, оно не является лекарственным средством и не заменяет миноксидил."}},
+{"@type":"Question","name":"С какими препаратами миноксидила совместим?","acceptedAnswer":{"@type":"Answer","text":"МиноксиПРО Гленмарк можно использовать для повышения эффективности миноксидила у тех, кто не видит ожидаемого результата, или для тех, кто хочет вернуть чувствительность к миноксидилу и ускорить прогресс."}},
+{"@type":"Question","name":"Можно ли использовать без назначения врача?","acceptedAnswer":{"@type":"Answer","text":"Это косметическое средство. Перед применением рекомендуем проконсультироваться со специалистом, который подбирает вам терапию миноксидилом."}},
+{"@type":"Question","name":"Есть ли противопоказания?","acceptedAnswer":{"@type":"Answer","text":"Не применяйте при индивидуальной непереносимости компонентов. Только для наружного применения: избегайте попадания в глаза, при попадании промойте их большим количеством воды. Перед применением проконсультируйтесь со специалистом."}},
+{"@type":"Question","name":"Как долго нужно использовать МиноксиПРО Гленмарк?","acceptedAnswer":{"@type":"Answer","text":"Курс соответствует длительности курса применения миноксидила: лосьон наносят каждый раз за 10 минут до миноксидила."}}]}]}
 </script>
-<style>
-/*
-VOICE: премиальная «наука», уверенно и спокойно, без аптечной пастели.
-IDEA: лонгрид-сюжет, где упаковка ведёт по экранам; сайт и пачка — одна система.
-PICTURE: 3D пачка+флакон (временные примитивы), нити с упаковки, золотые молекулы.
-COLOUR and TYPE: ночной/глубокий синий, синий этикетки, небесный, красный ПРО, золото линий; Roboto Condensed (≈Swiss 721 Cn) + Manrope (≈Harmonia Sans).
-LAYOUT: полноэкранные секции, закрепления по скроллу, белая зона преимуществ/FAQ, финал «Где купить».
-*/
-:root{--night:#050a26;--deep:#0a1660;--label:#1d3fc4;--sky:#8fb0ff;--red:#d7192a;--gold:#d2ad62;--ink:#0d1747;--muted:#5a6390;--line:rgba(255,255,255,.14);--hh:64px;--disc:34px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:auto}
-body{margin:0;background:var(--night);color:#fff;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,.cond{font-family:"Roboto Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.005em;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,64px)}
-h3{font-size:clamp(20px,1.8vw,26px)}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
-.eyebrow{font-family:"Roboto Condensed";font-size:15px;text-transform:uppercase;color:var(--sky);display:flex;gap:10px;align-items:center;margin-bottom:16px;letter-spacing:.02em}
-.light .eyebrow{color:#2a43b8}
-.pro{background:var(--red);color:#fff;padding:1px 6px;font-weight:500}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;font-family:"Roboto Condensed";font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn.red{background:var(--red);border-color:var(--red);box-shadow:0 8px 24px rgba(215,25,42,.35)}
-.btn.red:hover{background:#ee2335}
-:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
-
-/* header */
-.hdr{position:fixed;inset:0 0 auto;height:var(--hh);z-index:40;display:flex;align-items:center;gap:24px;padding:0 max(3vw,16px);background:rgba(5,10,38,.72);backdrop-filter:blur(12px);transition:background .3s,color .3s}
-.hdr.onlight{background:rgba(255,255,255,.9);color:var(--ink)}
-.hdr .logo{height:30px;opacity:0;transform:translateY(-6px);transition:.4s}
-.hdr .logo img{height:100%;display:block}
-.hdr.showlogo .logo{opacity:1;transform:none}
-.hdr.onlight .logo img{filter:drop-shadow(0 0 0 transparent) }
-.hdr.onlight .logo{background:var(--ink);padding:3px 5px;border-radius:2px;height:34px}
-.nav{display:flex;gap:26px;margin-inline:auto}
-.nav a{font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;opacity:.85;white-space:nowrap}
-.nav a b{font-weight:800}
-.nav a.on{border-color:currentColor;opacity:1}
-.hdr .btn.red{min-height:38px;font-size:13px}
-.burger,.hbuy{display:none}
-.menu{position:fixed;inset:0;z-index:39;background:var(--night) url(assets/bg-threads.jpg) center/cover;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px 24px 80px;opacity:0;pointer-events:none;transition:opacity .35s}
-.menu.open{opacity:1;pointer-events:auto}
-.menu a{font-family:"Roboto Condensed";font-weight:800;font-size:clamp(34px,10vw,56px);text-transform:uppercase;text-decoration:none;line-height:1.1;transform:translateY(20px);opacity:0;transition:.45s}
-.menu.open a{transform:none;opacity:1}
-.menu a span{color:var(--sky)}
-.menu.open a:nth-child(2){transition-delay:.05s}.menu.open a:nth-child(3){transition-delay:.1s}.menu.open a:nth-child(4){transition-delay:.15s}.menu.open a:nth-child(5){transition-delay:.2s}
-
-/* fixed chrome */
-.disc{position:fixed;inset:auto 0 0;height:var(--disc);z-index:45;display:grid;place-items:center;background:linear-gradient(90deg,#1b37a8,#3b66e6 50%,#1b37a8);font-family:"Roboto Condensed";font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:clamp(11px,1.6vw,18px);white-space:nowrap}
-.fbuy{position:fixed;right:max(2vw,14px);bottom:calc(var(--disc) + 14px);z-index:44}
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none}
-section{position:relative}
-.sec{padding:calc(var(--hh) + clamp(40px,7vw,96px)) 0 clamp(60px,8vw,110px)}
-.light{background:#fff;color:var(--ink)}
-.static-pack{display:none}
-.no3d .static-pack,.mob .static-pack{display:block}
-
-/* HERO */
-#hero{height:100vh;overflow:hidden;background:var(--night)}
-#hero .bg{position:absolute;inset:0;background:url(assets/bg-threads.jpg) center/cover;opacity:.55;transform:scale(1.08)}
-#threads{position:absolute;inset:0;width:100%;height:100%}
-.h-a,.h-b{position:absolute;inset:var(--hh) 0 var(--disc)}
-.h-a .tr{position:absolute;right:max(4vw,16px);top:clamp(30px,6vh,70px);text-align:right}
-.h-a .tr .cond{font-size:clamp(26px,3vw,44px)}
-.h-a .tr p{opacity:.8;font-size:14px;margin-top:6px}
-.h-a .br{position:absolute;right:max(4vw,16px);bottom:clamp(30px,7vh,80px);text-align:right}
-.h-a .br .cond{font-size:clamp(34px,4vw,60px)}
-.h-a .br p{font-size:12px;opacity:.75;max-width:230px;margin-left:auto}
-.biglogo{position:absolute;left:max(3vw,16px);bottom:clamp(30px,6vh,70px);width:min(46vw,640px);transform-origin:left bottom}
-.biglogo img{width:100%;display:block}
-.h-b{display:flex;align-items:center;opacity:0;pointer-events:none}
-.h-b .wrap{width:min(1240px,100% - 2*max(5vw,16px))}
-.h-b .col{max-width:560px}
-.h-b h1{font-size:clamp(44px,6.2vw,92px)}
-.h-b h1 em{font-style:normal;color:#9db4ff}
-.wordmark{font-family:"Roboto Condensed";font-size:clamp(20px,2vw,28px);text-transform:uppercase;margin:22px 0 10px;letter-spacing:.03em}
-.wordmark span{background:#fff;color:var(--red);padding:0 4px;margin:0 2px}
-.h-b p.lead{opacity:.85;max-width:420px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.scrollhint{position:absolute;left:50%;bottom:calc(var(--disc) + 16px);transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
-
-/* COMPARE */
-#compare{height:100vh;overflow:hidden;background:var(--night)}
-.cmp{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);clip-path:inset(22% 28% 18% 28% round 24px);overflow:hidden;touch-action:pan-y;cursor:ew-resize}
-.cmp canvas{position:absolute;inset:0;width:100%;height:100%}
-#cmpGold{clip-path:inset(0 0 0 50%)}
-.cmp .lbl{position:absolute;top:calc(var(--hh) + 30px);max-width:min(440px,42vw)}
-.cmp .l{left:max(5vw,16px)}.cmp .r{right:max(5vw,16px);text-align:right}
-.tag{display:inline-block;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:5px 10px;font-family:"Roboto Condensed";font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.25)}
-.r .tag{border-color:var(--gold);color:#f4dca8}
-.cmp h2{margin:16px 0 10px;font-size:clamp(38px,5vw,72px)}
-.cmp .lbl p{opacity:.85}
-.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(transparent,var(--gold) 20%,var(--gold) 80%,transparent);transform:translateX(-1px)}
-.handle i{position:absolute;top:58%;left:50%;width:44px;height:44px;margin:-22px;border:1px solid var(--gold);border-radius:50%;background:rgba(5,10,38,.7);display:grid;place-items:center;color:var(--gold);font-style:normal}
-.cmp .hint{position:absolute;left:0;right:0;bottom:calc(var(--disc) + 22px);text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.cmp .note{position:absolute;left:max(5vw,16px);bottom:calc(var(--disc) + 22px);font-size:11px;opacity:.5}
-.cmp .lbl,.cmp .hint,.cmp .note,.handle{opacity:0}
-
-/* ABOUT */
-#about{background:linear-gradient(180deg,var(--night),#0a1450)}
-.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.about .def{font-size:clamp(19px,1.9vw,25px);line-height:1.45}
-.facts{width:100%;border-collapse:collapse;font-size:14px}
-.facts th{font-weight:500;text-align:left;text-transform:uppercase;font-size:11px;letter-spacing:.06em;color:var(--sky);width:34%;vertical-align:top;padding:16px 12px 16px 0}
-.facts td{padding:14px 0}
-.facts tr{border-top:1px solid var(--line)}.facts tr:last-child{border-bottom:1px solid var(--line)}
-
-/* MECHANISM */
-#mech{background:#0a1450 url(assets/bg-stars.jpg) center/cover}
-#mech .intro{max-width:760px}
-#mech .intro p{opacity:.85;margin-top:20px}
-.chain{position:relative;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:28px;margin-top:56px}
-.chain .wire{position:absolute;left:8%;right:8%;top:50%;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 4px,transparent 4px 10px);z-index:0}
-.chain .wire b{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#ff5a67;box-shadow:0 0 12px #ff3344;animation:run 3.2s linear infinite}
-.chain .wire b:nth-child(2){animation-delay:-1.1s;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-.chain .wire b:nth-child(3){animation-delay:-2.2s}
-@keyframes run{from{left:0}to{left:100%}}
-.card{position:relative;z-index:1;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:28px 26px;background:linear-gradient(160deg,rgba(40,60,160,.35),rgba(10,20,80,.55));backdrop-filter:blur(8px)}
-.card .ico{width:44px;height:44px;margin-bottom:22px}
-.card small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.65;margin-bottom:8px}
-.card h3{margin-bottom:12px}
-.card p{font-size:14px;opacity:.82}
-.card.hot{background:linear-gradient(160deg,rgba(150,30,80,.45),rgba(40,20,90,.7));border-color:rgba(255,80,100,.45);box-shadow:0 0 60px rgba(215,25,42,.25);transform:translateY(-12px)}
-.card .up{margin-top:14px;font-family:"Roboto Condensed";text-transform:uppercase;color:#ff9aa4;font-size:14px;letter-spacing:.04em}
-
-/* AUDIENCE */
-#aud{background:#0a1450}
-.aud{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:22px;margin-top:40px}
-.aud .card{min-height:250px;display:flex;flex-direction:column;justify-content:flex-end}
-.aud .big{background:linear-gradient(160deg,#3156e0,#1b33a8);border:0}
-.aud .num{font-family:"Roboto Condensed";font-weight:800;font-size:clamp(70px,8vw,110px);line-height:.9;margin-bottom:auto}
-.aud .num sup{font-size:.4em}
-.fn{font-size:11px;opacity:.55;margin-top:14px}
-
-/* COMPONENTS */
-#comp{height:100vh;overflow:hidden;background:var(--night) url(assets/bg-stars.jpg) center/cover}
-#comp .head{position:absolute;top:calc(var(--hh) + 24px);left:0;right:0;text-align:center;z-index:31;padding:0 16px}
-#comp .head .eyebrow{justify-content:center}
-#comp .head h2{font-size:clamp(28px,3.6vw,52px)}
-#comp .head p{margin-top:10px;font-size:15px;opacity:.9}
-#comp .head p b{color:#f1d9a6}
-.ccards{position:absolute;inset:0;z-index:32;pointer-events:none}
-.ccard{position:absolute;width:min(310px,28vw);opacity:0}
-.ccard.c1{left:max(5vw,16px);top:42%}
-.ccard.c2{right:max(5vw,16px);top:52%}
-.ccard small{color:var(--gold);opacity:1}
-#glines{position:absolute;inset:0;width:100%;height:100%;z-index:31;pointer-events:none}
-#glines path{fill:none;stroke:var(--gold);stroke-width:1.3;opacity:.85}
-#glines circle{fill:var(--gold)}
-
-/* APPLICATION */
-#app{height:100vh;overflow:hidden;background:linear-gradient(180deg,#0a1460,#1532a8)}
-.appgrid{position:absolute;inset:var(--hh) 0 var(--disc);display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.appcol{grid-column:2;padding-right:max(5vw,16px)}
-.appcol h2{font-size:clamp(34px,4vw,60px)}
-.appcol .sub{margin-top:12px;opacity:.9}
-.track{position:relative;display:flex;justify-content:space-between;margin:38px 0 10px;max-width:470px}
-.track .rail{position:absolute;left:18px;right:18px;top:17px;height:2px;background:rgba(255,255,255,.2)}
-.track .rail i{position:absolute;inset:0 auto 0 0;width:0;background:#fff}
-.node{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:#1a2f9a;display:grid;place-items:center;font-size:13px;transition:.3s}
-.node.on{background:#fff;color:var(--ink)}
-.node span{position:absolute;top:44px;white-space:nowrap;font-size:10px;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
-.steps{position:relative;min-height:190px;margin-top:40px;max-width:520px}
-.step{position:absolute;inset:0;display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center;opacity:0;transform:translateY(20px);transition:opacity .45s,transform .45s}
-.step.on{opacity:1;transform:none}
-.step .ring{width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;background:rgba(255,255,255,.05);position:relative}
-.step .ring svg{width:56px;height:56px}
-.step small{text-transform:uppercase;font-size:11px;opacity:.7;letter-spacing:.06em}
-.step h3{font-size:clamp(26px,2.6vw,38px);margin:4px 0 10px}
-.step p{opacity:.85;font-size:15px}
-.timer{font-family:"Roboto Condensed";font-weight:700;font-size:26px}
-.timer-ring{position:absolute;inset:-1px;width:112px!important;height:112px!important;transform:rotate(-90deg)}
-.timer-ring circle{fill:none;stroke-width:3}
-
-/* DIAG */
-#diag{background:linear-gradient(180deg,#1532a8,#2350e0 70%,#2a5af0)}
-.diag{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:calc(100vh - var(--hh) - 140px)}
-.quiz{grid-column:2;background:rgba(8,20,90,.82);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:clamp(24px,3vw,40px);box-shadow:0 30px 80px rgba(0,0,30,.35)}
-.quiz h2{font-size:clamp(30px,3.2vw,46px)}
-.quiz .q{margin-top:26px}
-.quiz .q>span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.75;margin-bottom:10px}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opt{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;font-size:14px;transition:.2s}
-.opt:hover{border-color:#fff}
-.opt[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
-.res{margin-top:26px;background:#fff;color:var(--ink);border-radius:16px;padding:24px;display:none}
-.res.show{display:block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{opacity:0;transform:translateY(14px)}}
-.res h3{color:#1b2c8e;margin-bottom:8px}
-.res p{font-size:15px}
-.res .warn{font-size:12px;color:var(--muted);margin:10px 0 16px}
-
-/* ADVANTAGES */
-#adv{overflow:hidden}
-.adv{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - var(--hh) - 120px)}
-.adv h2{color:var(--ink)}
-.alist{list-style:none;padding:0;margin:34px 0 0}
-.alist li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:center;padding:16px 0;border-top:1px solid #e4e7f2}
-.alist li:last-child{border-bottom:1px solid #e4e7f2}
-.alist li::after{content:"";position:absolute;left:100%;top:50%;width:min(30vw,380px);border-top:1px dashed #b9c3ea;transform-origin:left;transform:scaleX(var(--ln,0))}
-.alist .ic{width:44px;height:44px;border-radius:12px;background:#eef1fb;display:grid;place-items:center;color:#2a43b8}
-.alist .ic svg{width:22px;height:22px}
-.alist h3{font-size:clamp(20px,1.8vw,26px)}
-.alist p{font-size:13px;color:var(--muted)}
-
-/* SCIENCE */
-.sci{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,60px);border:1px solid #e4e7f2;border-radius:24px;padding:clamp(24px,4vw,48px);box-shadow:0 20px 60px rgba(20,30,90,.06)}
-.sci p{color:#3b4470;font-size:15px;margin-top:18px}
-.bars{background:#f3f5fc;border-radius:16px;padding:26px}
-.bar{margin-bottom:26px}
-.bar h4{font-family:"Roboto Condensed";text-transform:uppercase;margin:0 0 10px;font-size:18px}
-.bar .t{height:10px;border-radius:9px;background:#dfe4f5;overflow:hidden}
-.bar .t i{display:block;height:100%;border-radius:9px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.bar small{display:block;font-size:12px;color:var(--muted);margin-top:8px}
-.bars .cap{font-size:11px;color:#8a92b8}
-
-/* FAQ */
-.faq{max-width:760px;margin-top:30px}
-.qa{border-top:1px solid #e4e7f2}.qa:last-child{border-bottom:1px solid #e4e7f2}
-.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;background:none;border:0;padding:22px 0;text-align:left;font-weight:700;font-size:17px;color:var(--ink)}
-.qa .pm{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #c9cfe6;display:grid;place-items:center;transition:.35s}
-.qa .pm::before{content:"+";font-size:20px;line-height:1;transition:.35s}
-.qa.open .pm{background:var(--red);border-color:var(--red);color:#fff;transform:rotate(180deg)}
-.qa.open .pm::before{content:"−"}
-.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-.qa.open .a{grid-template-rows:1fr}
-.qa .a>div{overflow:hidden}
-.qa .a p{padding:0 50px 22px 0;color:#3b4470;font-size:15px}
-
-/* GLOSSARY */
-.gl{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,70px);margin-top:30px}
-.gl div{border-top:1px solid #e4e7f2;padding:22px 0}
-.gl h3{font-size:clamp(20px,1.9vw,26px);margin-bottom:6px}
-.gl p{font-size:14px;color:#3b4470}
-
-/* BLOG */
-.bloghead{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.bloghead a{color:var(--red);font-family:"Roboto Condensed";font-weight:700;text-transform:uppercase;text-decoration:none;white-space:nowrap}
-.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:30px}
-.post{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(20,30,90,.08);text-decoration:none;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
-.post:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(20,30,90,.15)}
-.post svg{display:block;width:100%;aspect-ratio:16/10;height:auto}
-.post div{padding:16px 18px 20px}
-.post h3{font-family:Manrope;text-transform:none;font-weight:700;font-size:16px;line-height:1.3}
-.post small{display:block;margin-top:10px;color:var(--muted);font-size:12px}
-.blognote{font-size:12px;color:var(--muted);margin-top:16px}
-
-/* BUY */
-#buy{background:linear-gradient(90deg,rgba(18,44,160,.15),rgba(14,32,130,.82) 60%),#1532a8 url(assets/bg-blue.jpg) center/cover;min-height:100vh;display:flex;align-items:center}
-.buy{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.buy .col{grid-column:2}
-.buy h2{font-size:clamp(44px,5.5vw,80px)}
-.buy .col>p{opacity:.9;margin-top:14px;max-width:440px}
-.buy small.k{display:block;margin:24px 0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-.shops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:72px;padding:0 18px 0 22px;border-radius:14px;background:#fff;color:#111;text-decoration:none;transition:transform .25s,box-shadow .25s}
-.shop:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,40,.3)}
-.shop i{flex:none;width:32px;height:32px;border-radius:50%;background:#1b2c8e;color:#fff;display:grid;place-items:center;font-style:normal}
-.wm{font-size:22px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
-.utmnote{font-size:11px;opacity:.6;margin-top:14px}
-
-footer{background:var(--night);padding:50px 0 calc(var(--disc) + 40px);font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:center}
-footer img{height:40px}
-footer p{opacity:.6;max-width:560px}
-
-.reveal{opacity:0;transform:translateY(30px)}
-.static-pack img{width:min(100%,380px);margin-inline:auto;display:block;filter:drop-shadow(0 30px 40px rgba(0,0,30,.45))}
-
-/* MOBILE */
-@media (max-width:900px){
- :root{--hh:58px;--disc:28px}
- .nav,.hdr>.btn.red{display:none}
- .hdr{justify-content:space-between}
- .hdr .logo{opacity:1;transform:none}
- .hbuy,.burger{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0}
- .hbuy{background:var(--red);margin-left:auto}
- .burger{background:transparent}
- .burger i,.burger i::before,.burger i::after{display:block;width:22px;height:2px;background:currentColor;position:relative;transition:.3s}
- .burger i::before,.burger i::after{content:"";position:absolute}
- .burger i::before{top:-7px}.burger i::after{top:7px}
- .burger.x i{background:transparent}.burger.x i::before{top:0;transform:rotate(45deg)}.burger.x i::after{top:0;transform:rotate(-45deg)}
- .fbuy{display:none}
- .h-a .tr{display:none}
- .h-a .br{display:none}
- .biglogo{width:calc(100% - 32px);left:16px;bottom:40px}
- .h-a .mtag{display:block!important;position:absolute;left:16px;right:16px;bottom:calc(64px + 34vw)}
- .cmp .note{display:none}
- .cmp .r{top:auto;bottom:calc(var(--disc) + 56px)}
- .static-pack img{max-height:44vh;width:auto;max-width:100%}
- .h-b{align-items:flex-end;padding-bottom:30px}
- .h-b h1{font-size:clamp(40px,11vw,60px)}
- .cmp .lbl{max-width:45vw}
- .cmp h2{font-size:clamp(26px,8vw,40px)}
- .cmp .lbl p{font-size:12px}
- .about,.sci,.buy,.adv,.diag{grid-template-columns:minmax(0,1fr)}
- .chain,.aud,.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none}
- .chain>.card,.aud>.card,.posts>.post{flex:0 0 82%;scroll-snap-align:center}
- .chain .wire{display:none}
- .card.hot{transform:none}
- .appgrid{grid-template-columns:minmax(0,1fr);align-items:end}
- .appcol{grid-column:1;padding:0 16px 20px}
- .appcol h2{font-size:30px}
- .appcol .sub{font-size:13px}
- .track{margin-top:20px}
- .steps{margin-top:34px;min-height:150px}
- .step{grid-template-columns:80px 1fr;gap:16px}
- .step .ring{width:80px;height:80px}.timer-ring{width:82px!important;height:82px!important}
- .step .ring svg{width:40px;height:40px}.timer{font-size:20px}
- .quiz,.buy .col{grid-column:1}
- .ccard{width:auto;left:16px!important;right:16px!important;top:auto!important;bottom:calc(var(--disc) + 16px)}
- .ccard .ico{display:none}
- .ccard p{font-size:13px}
- #glines{display:none}
- .alist li::after{display:none}
- .gl{grid-template-columns:minmax(0,1fr)}
- .shops{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .shop{min-height:62px;padding:0 12px 0 14px}.wm{font-size:17px}.shop i{width:26px;height:26px}
- .qa .a p{padding-right:0}
-}
-@media (prefers-reduced-motion:reduce){.chain .wire b{animation:none}*{transition-duration:.01ms!important}}
-</style>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -360,12 +47,13 @@ footer p{opacity:.6;max-width:560px}
 </nav>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div class="disc" role="note">Не является лекарственным средством</div>
-<a class="btn red fbuy" href="#buy" data-buy>Где купить <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+<a class="btn red fbuy" id="fbuy" href="#buy" data-buy>Где купить <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
 
 <main>
 <!-- 1. ПЕРВЫЙ ЭКРАН -->
 <section id="hero" data-g="prod">
- <div class="bg"></div><canvas id="threads"></canvas>
+ <div class="hbg" id="hbg"><div class="bg"></div><canvas id="threads"></canvas></div>
+ <div class="arc" id="arc"></div>
  <div class="h-a" id="ha">
   <div class="tr"><div class="cond">Проводник<br>миноксидила</div><p>МиноксиПРО Гленмарк улучшает его силу</p></div>
   <div class="mtag" style="display:none"><div class="cond" style="font-size:24px">Проводник миноксидила</div><p style="font-size:13px;opacity:.85">МиноксиПРО Гленмарк улучшает его силу</p></div>
@@ -399,9 +87,9 @@ footer p{opacity:.6;max-width:560px}
 <!-- 3. КОРОТКО О ПРОДУКТЕ -->
 <section id="about" class="sec" data-g="prod">
  <div class="wrap about">
-  <div class="reveal"><div class="eyebrow">Коротко о продукте</div>
+  <div class="reveal"><h2 class="eyebrow">Коротко о продукте</h2>
    <p class="def"><b>МиноксиПРО Гленмарк</b> — лосьон для активации действия и повышения эффективности миноксидила. Его наносят на кожу головы за 10 минут до миноксидила. Это косметическое средство, оно не является лекарственным средством и не заменяет миноксидил</p></div>
-  <table class="facts reveal"><tbody>
+  <table class="facts"><tbody class="stagger">
    <tr><th>Форма</th><td>Лосьон, 60 мл</td></tr>
    <tr><th>Назначение</th><td>Активация действия и повышение эффективности миноксидила</td></tr>
    <tr><th>Применение</th><td>1 мл на чистую и сухую кожу головы за 10 минут до миноксидила</td></tr>
@@ -415,13 +103,13 @@ footer p{opacity:.6;max-width:560px}
 <!-- 4. МЕХАНИЗМ -->
 <section id="mech" class="sec" data-g="prod">
  <div class="wrap">
-  <div class="intro reveal"><div class="eyebrow">Механизм действия</div><h2>Миноксидил работает, когда активирован</h2>
+  <div class="intro stagger"><div class="eyebrow">Механизм действия</div><h2>Миноксидил работает, когда активирован</h2>
    <p>Миноксидил — пролекарство. В активную форму, сульфат миноксидила, его превращает фермент SULT1A1. Лосьон МиноксиПРО Гленмарк способствует обогащению и повышению активности фермента SULT1A1, что активирует действие и повышает эффективность миноксидила.</p></div>
-  <div class="chain">
+  <div class="chain stagger">
    <div class="wire" aria-hidden="true"><b></b><b></b><b></b></div>
-   <div class="card reveal"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.4"><path d="M22 6l13 7.5v15L22 36 9 28.5v-15z"/><circle cx="22" cy="6" r="2.5" fill="#fff"/><circle cx="35" cy="28.5" r="2.5"/></svg><small>Шаг 1</small><h3>Миноксидил</h3><p>Пролекарство: в активную форму его превращает фермент SULT1A1</p></div>
-   <div class="card hot reveal"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#ff5a67" stroke-width="1.4"><circle cx="22" cy="22" r="11" stroke-dasharray="3 3"/><circle cx="22" cy="22" r="5" fill="#ff3344" stroke="none"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6"/></svg><small>Шаг 2 · МиноксиПРО Гленмарк</small><h3>Фермент SULT1A1</h3><p>Лосьон способствует обогащению и повышению активности фермента в волосяных фолликулах</p><div class="up">↑ Активность фермента</div></div>
-   <div class="card reveal"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#d2ad62" stroke-width="1.4"><path d="M22 8l12 7v14l-12 7-12-7V15z"/><circle cx="34" cy="15" r="3" fill="#d2ad62"/><circle cx="10" cy="29" r="3"/><path d="M34 15l6-5"/></svg><small>Шаг 3 · Результат</small><h3>Сульфат миноксидила</h3><p>Активная форма миноксидила — действие активировано</p></div>
+   <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.4"><path d="M22 6l13 7.5v15L22 36 9 28.5v-15z"/><circle cx="22" cy="6" r="2.5" fill="#fff"/><circle cx="35" cy="28.5" r="2.5"/></svg><small>Шаг 1</small><h3>Миноксидил</h3><p>Пролекарство: в активную форму его превращает фермент SULT1A1</p></div>
+   <div class="card hot"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#ff5a67" stroke-width="1.4"><circle cx="22" cy="22" r="11" stroke-dasharray="3 3"/><circle cx="22" cy="22" r="5" fill="#ff3344" stroke="none"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6"/></svg><small>Шаг 2 · МиноксиПРО Гленмарк</small><h3>Фермент SULT1A1</h3><p>Лосьон способствует обогащению и повышению активности фермента в волосяных фолликулах</p><div class="up">↑ Активность фермента</div></div>
+   <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#d2ad62" stroke-width="1.4"><path d="M22 8l12 7v14l-12 7-12-7V15z"/><circle cx="34" cy="15" r="3" fill="#d2ad62"/><circle cx="10" cy="29" r="3"/><path d="M34 15l6-5"/></svg><small>Шаг 3 · Результат</small><h3>Сульфат миноксидила</h3><p>Активная форма миноксидила — действие активировано</p></div>
   </div>
  </div>
 </section>
@@ -430,10 +118,10 @@ footer p{opacity:.6;max-width:560px}
 <section id="aud" class="sec" data-g="prod" style="padding-top:20px">
  <div class="wrap">
   <div class="eyebrow">Для кого</div><h2 class="reveal">Для тех, кто уже применяет миноксидил</h2>
-  <div class="aud">
-   <div class="card big reveal"><div class="num">~40<sup>%*</sup></div><h3>Нет эффекта</h3><p>Примерно 40% потребителей не видят клинического ответа на топический миноксидил</p></div>
-   <div class="card reveal"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 30l10-10 7 6 11-12M30 14h6v6"/></svg><h3>Ускорить прогресс</h3><p>Хотят повысить эффективность текущей терапии миноксидилом</p></div>
-   <div class="card reveal"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 14l10 10 7-6 11 12M30 30h6v-6"/></svg><h3>Снизился эффект</h3><p>Отмечают падение эффективности терапии со временем, развитие толерантности</p></div>
+  <div class="aud stagger">
+   <div class="card big"><div class="num">~<span id="n40">40</span><sup>%*</sup></div><h3>Нет эффекта</h3><p>Примерно 40% потребителей не видят клинического ответа на топический миноксидил</p></div>
+   <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 30l10-10 7 6 11-12M30 14h6v6"/></svg><h3>Ускорить прогресс</h3><p>Хотят повысить эффективность текущей терапии миноксидилом</p></div>
+   <div class="card"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 14l10 10 7-6 11 12M30 30h6v-6"/></svg><h3>Снизился эффект</h3><p>Отмечают падение эффективности терапии со временем, развитие толерантности</p></div>
   </div>
   <p class="fn">* Ссылка на источник данных будет указана на сайте</p>
  </div>
@@ -441,7 +129,7 @@ footer p{opacity:.6;max-width:560px}
 
 <!-- 6. КОМПОНЕНТЫ -->
 <section id="comp" data-g="comp">
- <div class="head"><div class="eyebrow"><span class="pro">ПРО</span> компоненты</div><h2>Увеличивает активность ферментов в волосяных фолликулах</h2><p>Результат — <b>активация миноксидила в его активную форму, сульфат миноксидила</b></p></div>
+ <div class="head" id="comphead"><div class="eyebrow"><span class="pro">ПРО</span> компоненты</div><h2>Увеличивает активность ферментов в волосяных фолликулах</h2><p>Результат — <b>активация миноксидила в его активную форму, сульфат миноксидила</b></p></div>
  <svg id="glines" aria-hidden="true"></svg>
  <div class="ccards">
   <div class="card ccard c1"><svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="1.4"><circle cx="22" cy="10" r="5" fill="#d2ad62" stroke="none"/><path d="M22 15v10M22 25l-8 8M22 25l8 8M14 33v4M30 33v4"/></svg><small>Компонент 01</small><h3>Фосфатидилхолин</h3><p>Фосфолипид — один из основных строительных компонентов клеточных мембран. Усиливает деление специализированных клеток в основании волосяного фолликула</p></div>
@@ -451,6 +139,7 @@ footer p{opacity:.6;max-width:560px}
 
 <!-- 7. ПРИМЕНЕНИЕ -->
 <section id="app" data-g="app">
+ <div class="bright" id="appbright"></div>
  <div class="appgrid"><div class="appcol">
   <div class="eyebrow"><span class="pro">ПРО</span> применение</div>
   <h2>Три шага перед миноксидилом</h2>
@@ -458,7 +147,7 @@ footer p{opacity:.6;max-width:560px}
   <div class="track"><div class="rail"><i id="rail"></i></div>
    <div class="node on" data-n="0">1</div><div class="node" data-n="1">2<span>10 минут</span></div><div class="node" data-n="2">3<span>миноксидил</span></div></div>
   <div class="steps">
-   <div class="step on"><div class="ring"><svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="1.5"><path d="M28 8c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/><text x="28" y="36" fill="#fff" stroke="none" font-size="8" text-anchor="middle" font-family="Manrope">1 мл</text><path d="M12 48c5-3 9 3 16 0s11 3 16 0" stroke-opacity=".6"/></svg></div><div><small>Шаг 1</small><h3>Нанесите и вмассируйте</h3><p>Нанесите и вмассируйте 1 мл лосьона в чистую и сухую кожу головы</p></div></div>
+   <div class="step"><div class="ring"><svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="1.5"><path d="M28 8c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/><text x="28" y="36" fill="#fff" stroke="none" font-size="8" text-anchor="middle" font-family="Manrope">1 мл</text><path d="M12 48c5-3 9 3 16 0s11 3 16 0" stroke-opacity=".6"/></svg></div><div><small>Шаг 1</small><h3>Нанесите и вмассируйте</h3><p>Нанесите и вмассируйте 1 мл лосьона в чистую и сухую кожу головы</p></div></div>
    <div class="step"><div class="ring"><svg class="timer-ring" viewBox="0 0 112 112"><circle cx="56" cy="56" r="54" stroke="rgba(255,255,255,.15)"/><circle id="tring" cx="56" cy="56" r="54" stroke="#fff" stroke-dasharray="339.3" stroke-dashoffset="0" stroke-linecap="round"/></svg><span class="timer" id="timer">10:00</span></div><div><small>Шаг 2</small><h3>Подождите 10 минут</h3><p>Дайте лосьону высохнуть</p></div></div>
    <div class="step"><div class="ring"><svg viewBox="0 0 56 56" fill="none" stroke="#fff" stroke-width="1.5"><rect x="18" y="20" width="20" height="28" rx="5"/><path d="M23 20v-6h10v6M26 14V9h8"/><path d="M42 12l4-2M42 17h5M42 22l4 2" stroke-opacity=".7"/></svg></div><div><small>Шаг 3</small><h3>Нанесите миноксидил</h3><p>Нанесите миноксидил как обычно</p></div></div>
   </div>
@@ -477,13 +166,14 @@ footer p{opacity:.6;max-width:560px}
     <button class="opt" data-v="doc" aria-pressed="false">Да, по назначению врача</button><button class="opt" data-v="self" aria-pressed="false">Да, самостоятельно</button><button class="opt" data-v="no" aria-pressed="false">Пока нет</button></div></div>
    <div class="q"><span>Какой результат сейчас?</span><div class="opts" data-q="b">
     <button class="opt" data-v="speed" aria-pressed="false">Есть прогресс, хочу ускорить</button><button class="opt" data-v="none" aria-pressed="false">Результата нет</button><button class="opt" data-v="drop" aria-pressed="false">Эффект снизился со временем</button></div></div>
-   <div class="res" id="res" aria-live="polite"><h3 id="rh"></h3><p id="rp"></p><p class="warn">Перед применением проконсультируйтесь со специалистом</p><a class="btn red" href="#buy" data-buy>Где купить</a></div>
+   <div class="reswrap" id="reswrap"><div><div class="res" id="res" aria-live="polite"><h3 id="rh"></h3><p id="rp"></p><p class="warn">Перед применением проконсультируйтесь со специалистом</p><a class="btn red" href="#buy" data-buy>Где купить</a></div></div></div>
   </div>
  </div>
 </section>
 
 <!-- 9. ПРЕИМУЩЕСТВА -->
 <section id="adv" class="sec light" data-g="adv">
+ <svg id="advlines" aria-hidden="true"></svg>
  <div class="wrap adv">
   <div>
    <div class="eyebrow"><span class="pro">ПРО</span> преимущества</div>
@@ -515,18 +205,36 @@ footer p{opacity:.6;max-width:560px}
 
 <!-- 11. FAQ -->
 <section id="faq" class="sec light" data-g="adv" style="padding-top:20px">
- <div class="wrap"><div class="eyebrow">Вопросы и ответы</div><h2>Частые вопросы</h2><div class="faq" id="faqList"></div></div>
+ <div class="wrap"><div class="eyebrow">Вопросы и ответы</div><h2>Частые вопросы</h2>
+  <div class="faq" id="faqList">
+   <div class="qa open"><h3 style="all:unset;display:block"><button aria-expanded="true" aria-controls="fa0" id="fq0">Можно ли использовать МиноксиПРО Гленмарк вместо миноксидила?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa0" role="region" aria-labelledby="fq0"><div><p>МиноксиПРО Гленмарк не является лекарственным средством и предназначен для применения перед нанесением миноксидила.</p></div></div></div>
+   <div class="qa"><h3 style="all:unset;display:block"><button aria-expanded="false" aria-controls="fa1" id="fq1">Является ли МиноксиПРО Гленмарк лекарственным средством?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Нет. Это косметическое средство, оно не является лекарственным средством и не заменяет миноксидил.</p></div></div></div>
+   <div class="qa"><h3 style="all:unset;display:block"><button aria-expanded="false" aria-controls="fa2" id="fq2">С какими препаратами миноксидила совместим?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa2" role="region" aria-labelledby="fq2"><div><p>МиноксиПРО Гленмарк можно использовать для повышения эффективности миноксидила у тех, кто не видит ожидаемого результата, или для тех, кто хочет вернуть чувствительность к миноксидилу и ускорить прогресс.</p></div></div></div>
+   <div class="qa"><h3 style="all:unset;display:block"><button aria-expanded="false" aria-controls="fa3" id="fq3">Можно ли использовать без назначения врача?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Это косметическое средство. Перед применением рекомендуем проконсультироваться со специалистом, который подбирает вам терапию миноксидилом.</p></div></div></div>
+   <div class="qa"><h3 style="all:unset;display:block"><button aria-expanded="false" aria-controls="fa4" id="fq4">Есть ли противопоказания?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Не применяйте при индивидуальной непереносимости компонентов. Только для наружного применения: избегайте попадания в глаза, при попадании промойте их большим количеством воды. Перед применением проконсультируйтесь со специалистом.</p></div></div></div>
+   <div class="qa"><h3 style="all:unset;display:block"><button aria-expanded="false" aria-controls="fa5" id="fq5">Как долго нужно использовать МиноксиПРО Гленмарк?<span class="pm" aria-hidden="true"></span></button></h3><div class="a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Курс соответствует длительности курса применения миноксидила: лосьон наносят каждый раз за 10 минут до миноксидила.</p></div></div></div>
+  </div>
+ </div>
 </section>
 
 <!-- 12. СЛОВАРЬ -->
 <section id="gloss" class="sec light" data-g="adv" style="padding-top:20px">
- <div class="wrap"><div class="eyebrow">Словарь</div><h2>Термины простыми словами</h2><div class="gl" id="glList"></div></div>
+ <div class="wrap"><div class="eyebrow">Словарь</div><h2>Термины простыми словами</h2>
+  <dl class="gl stagger" id="glList">
+   <div><dt><h3>Андрогенетическая алопеция</h3></dt><dd><p>Самый распространённый тип выпадения волос у обоих полов, негативно влияющий на качество жизни</p></dd></div>
+   <div><dt><h3>Миноксидил</h3></dt><dd><p>Наиболее широко используемая топическая терапия андрогенетической алопеции. Является пролекарством</p></dd></div>
+   <div><dt><h3>Фермент SULT1A1</h3></dt><dd><p>Фермент, который превращает миноксидил в его активную форму — сульфат миноксидила</p></dd></div>
+   <div><dt><h3>Сульфат миноксидила</h3></dt><dd><p>Активная форма миноксидила</p></dd></div>
+   <div><dt><h3>Толерантность к миноксидилу</h3></dt><dd><p>Невосприимчивость к миноксидилу: эффективность терапии снижается со временем</p></dd></div>
+   <div><dt><h3>Комплементарный продукт</h3></dt><dd><p>Средство, которое применяется вместе с основной терапией. МиноксиПРО Гленмарк используют за 10 минут до миноксидила</p></dd></div>
+  </dl>
+ </div>
 </section>
 
 <!-- 13. БЛОГ -->
 <section id="blog" class="sec light" data-g="adv" style="padding-top:20px">
  <div class="wrap"><div class="bloghead"><div><div class="eyebrow">Статьи</div><h2>О здоровье волос</h2></div><a href="#blog">Все статьи →</a></div>
-  <div class="posts" id="posts"></div><p class="blognote">Блок-заглушка: статьи наполняются после запуска</p></div>
+  <div class="posts stagger" id="posts"></div><p class="blognote">Темы статей — примеры</p></div>
 </section>
 
 <!-- 14. ГДЕ КУПИТЬ -->
@@ -539,260 +247,15 @@ footer p{opacity:.6;max-width:560px}
    <p>МиноксиПРО Гленмарк можно заказать на маркетплейсах и в онлайн-аптеках — выберите удобную площадку</p>
    <small class="k">Маркетплейсы</small><div class="shops" id="shopsA"></div>
    <small class="k">Онлайн-аптеки</small><div class="shops" id="shopsB"></div>
-   <p class="utmnote">Ссылки-заглушки с UTM-метками, заменим на карточки товара</p>
   </div>
  </div>
 </section>
 </main>
-<footer><div class="wrap"><img src="assets/logo.png" alt="МиноксиПРО Гленмарк"><p>Косметическое средство. Не является лекарственным средством. Перед применением проконсультируйтесь со специалистом. Тестовая версия сайта — тексты, ссылки и 3D-упаковка временные.</p></div></footer>
+<footer><div class="wrap"><img src="assets/logo.png" alt="МиноксиПРО Гленмарк"><p>Косметическое средство. Не является лекарственным средством. Перед применением проконсультируйтесь со специалистом. Тестовая версия сайта: ссылки на площадки и 3D-упаковка временные.</p></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
-<script>
-{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const MOB=matchMedia('(max-width:900px)').matches;
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(MOB)document.documentElement.classList.add('mob');
-const goal=n=>{try{window.ym&&window.ym(0,'reachGoal',n)}catch(e){}console.debug('[goal]',n)};
-
-/* ---------- контент ---------- */
-const FAQ=[
-['Можно ли использовать МиноксиПРО Гленмарк вместо миноксидила?','МиноксиПРО Гленмарк не является лекарственным средством и предназначен для применения перед нанесением миноксидила.'],
-['Является ли МиноксиПРО Гленмарк лекарственным средством?','Нет. Это косметическое средство, оно не является лекарственным средством и не заменяет миноксидил.'],
-['С какими препаратами миноксидила совместим?','МиноксиПРО Гленмарк можно использовать для повышения эффективности миноксидила у тех, кто не видит ожидаемого результата, или для тех, кто хочет вернуть чувствительность к миноксидилу и ускорить прогресс.'],
-['Можно ли использовать без назначения врача?','Это косметическое средство. Перед применением рекомендуем проконсультироваться со специалистом, который подбирает вам терапию миноксидилом.'],
-['Есть ли противопоказания?','Не применяйте при индивидуальной непереносимости компонентов. Только для наружного применения: избегайте попадания в глаза, при попадании промойте их большим количеством воды. Перед применением проконсультируйтесь со специалистом.'],
-['Как долго нужно использовать МиноксиПРО Гленмарк?','Курс соответствует длительности курса применения миноксидила: лосьон наносят каждый раз за 10 минут до миноксидила.']];
-$('#faqList').innerHTML=FAQ.map((q,i)=>`<div class="qa${i==0?' open':''}"><button aria-expanded="${i==0}" aria-controls="fa${i}" id="fq${i}">${q[0]}<span class="pm" aria-hidden="true"></span></button><div class="a" id="fa${i}" role="region" aria-labelledby="fq${i}"><div><p>${q[1]}</p></div></div></div>`).join('');
-$$('.qa button').forEach(b=>b.onclick=()=>{const qa=b.parentElement,o=qa.classList.contains('open');$$('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){qa.classList.add('open');b.setAttribute('aria-expanded','true')}});
-
-const GL=[['Андрогенетическая алопеция','Самый распространённый тип выпадения волос у обоих полов, негативно влияющий на качество жизни'],['Миноксидил','Наиболее широко используемая топическая терапия андрогенетической алопеции. Является пролекарством'],['Фермент SULT1A1','Фермент, который превращает миноксидил в его активную форму — сульфат миноксидила'],['Сульфат миноксидила','Активная форма миноксидила'],['Толерантность к миноксидилу','Невосприимчивость к миноксидилу: эффективность терапии снижается со временем'],['Комплементарный продукт','Средство, которое применяется вместе с основной терапией. МиноксиПРО Гленмарк используют за 10 минут до миноксидила']];
-$('#glList').innerHTML=GL.map(g=>`<div class="reveal"><h3>${g[0]}</h3><p>${g[1]}</p></div>`).join('');
-
-const art=[
-`<rect width="160" height="100" fill="#0c1d7a"/><circle cx="80" cy="30" r="60" fill="#2448d0" opacity=".35"/><path d="M58 100V78c-8-4-12-14-10-26 3-18 18-28 34-26 16 2 26 16 24 32-1 8-5 14-10 18v24z" fill="#050d40"/><g fill="#fff" opacity=".7"><circle cx="20" cy="20" r="1"/><circle cx="140" cy="16" r="1"/><circle cx="130" cy="60" r="1"/></g>`,
-`<rect width="160" height="100" fill="#0a1660"/><path d="M0 78q40-10 80 0t80 0v22H0z" fill="#1d2a6e"/>${[20,45,70,95,120,145].map((x,i)=>`<path d="M${x} 80q${i%2?4:-4}-30 ${i%2?-2:3}-62" stroke="${i>2?'#e7c27a':'#c8cde6'}" stroke-width="1.2" fill="none"/><ellipse cx="${x}" cy="82" rx="3" ry="5" fill="${i>2?'#f3c766':'#6a7299'}"/>`).join('')}`,
-`<rect width="160" height="100" fill="#1d3fc4"/><path d="M14 80C40 30 70 20 96 30s34 30 52 50" stroke="#fff" stroke-width="2" fill="none"/><path d="M96 30c20 0 36 4 50 -14" stroke="#ff5a67" stroke-width="2" stroke-dasharray="4 4" fill="none"/><circle cx="96" cy="30" r="4" fill="#fff"/><circle cx="146" cy="16" r="4" fill="#ff5a67"/>`,
-`<rect width="160" height="100" fill="#0c1d7a"/><path d="M92 6l10 6-24 40-6-4z" fill="#e6ebff"/><path d="M76 48l-6 10 4 2 6-10z" fill="var(--red)"/><path d="M72 66c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z" fill="#f3c766"/><text x="118" y="80" fill="#fff" font-family="Roboto Condensed" font-weight="800" font-size="16">1 МЛ</text>`];
-const POSTS=[['Основы','Что такое андрогенетическая алопеция','4 мин'],['Механизм','Почему миноксидил работает не у всех','5 мин'],['Терапия','Толерантность к миноксидилу: что это и что делать','7 мин'],['Применение','Как правильно наносить миноксидил','4 мин']];
-$('#posts').innerHTML=POSTS.map((p,i)=>`<a class="post reveal" href="#blog"><svg viewBox="0 0 160 100" role="img" aria-label="${p[0]}">${art[i]}<rect x="8" y="8" rx="3" width="${p[0].length*5+12}" height="13" fill="rgba(255,255,255,.18)"/><text x="14" y="18" fill="#fff" font-size="7" font-family="Manrope">${p[0]}</text></svg><div><h3>${p[1]}</h3><small>Статья · ${p[2]}</small></div></a>`).join('');
-
-const UTM=s=>`utm_source=minoxipro&utm_medium=referral&utm_campaign=where_to_buy&utm_content=${s}`;
-const Q=encodeURIComponent('МиноксиПРО Гленмарк');
-const SHOP=(id,url,wm)=>`<a class="shop" href="${url}${url.includes('?')?'&':'?'}${UTM(id)}" target="_blank" rel="noopener" data-shop="${id}"><span class="wm">${wm}</span><i>→</i></a>`;
-$('#shopsA').innerHTML=SHOP('ozon',`https://www.ozon.ru/search/?text=${Q}`,'<span style="color:#005bff;font-size:1.25em;letter-spacing:.02em">OZON</span>')+SHOP('yamarket',`https://market.yandex.ru/search?text=${Q}`,'<span style="color:#fc3f1d">●</span><span style="color:#fed42b">●</span> Маркет');
-$('#shopsB').innerHTML=SHOP('aptekaru',`https://apteka.ru/search/?q=${Q}`,'<span style="color:#1d4fb8;font-weight:700">apteka</span><span style="color:#e3262f;font-weight:700">.ru</span>')+SHOP('zdravcity',`https://zdravcity.ru/search/?what=${Q}`,'здравсити<span style="color:#ff7a1a">♥</span>')+SHOP('polza',`https://polza.ru/search/?query=${Q}`,'<span style="color:#5c6a8a">polza</span><span style="color:#9aa6c4;font-weight:500">ru</span>')+SHOP('eapteka',`https://www.eapteka.ru/search/?q=${Q}`,'<span style="color:#5a7cf0">✚</span> <span style="color:#3a54c4">ЕАПТЕКА</span>');
-$$('.shop').forEach(a=>a.addEventListener('click',()=>goal('buy_'+a.dataset.shop)));
-$$('[data-buy]').forEach(a=>a.addEventListener('click',()=>goal('where_to_buy_click')));
-
-/* ---------- диагностика ---------- */
-const ans={};
-const REC={
- speed:['Ускорить прогресс','МиноксиПРО Гленмарк способствует активации действия миноксидила. Наносите 1 мл лосьона за 10 минут до миноксидила, чтобы повысить эффективность текущей терапии.'],
- none:['Нет эффекта','Одна из причин — низкая активность фермента SULT1A1. МиноксиПРО Гленмарк способствует его активности: наносите 1 мл лосьона за 10 минут до миноксидила.'],
- drop:['Снизился эффект','МиноксиПРО Гленмарк способствует преодолению толерантности к миноксидилу. Наносите 1 мл лосьона за 10 минут до миноксидила.'],
- no:['Начните с консультации','МиноксиПРО Гленмарк применяется вместе с миноксидилом. Обсудите со специалистом, подходит ли вам терапия миноксидилом, — лосьон станет её дополнением.']};
-$$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x==b));ans[g.dataset.q]=b.dataset.v;
- const k=ans.a=='no'?'no':(ans.a&&ans.b?ans.b:null);
- if(k){$('#rh').textContent=REC[k][0];$('#rp').textContent=REC[k][1];const r=$('#res');r.classList.remove('show');void r.offsetWidth;r.classList.add('show');goal('diagnostic_complete')}}));
-
-/* ---------- меню ---------- */
-const menu=$('#menu'),burger=$('#burger');
-burger.onclick=()=>{const o=menu.classList.toggle('open');burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
-$$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.classList.remove('x');document.body.style.overflow=''});
-
-/* ---------- нити на первом экране ---------- */
-const tc=$('#threads'),tx=tc.getContext('2d');let TW,TH,heroVis=true;
-const TH_N=MOB?9:15,threads=[...Array(TH_N)].map((_,i)=>({x:.35+.65*i/TH_N+Math.random()*.05,a:30+Math.random()*70,f:.002+Math.random()*.003,p:Math.random()*6,s:.2+Math.random()*.4,w:.6+Math.random()}));
-function sizeT(){const d=Math.min(devicePixelRatio,1.5);TW=tc.clientWidth;TH=tc.clientHeight;tc.width=TW*d;tc.height=TH*d;tx.setTransform(d,0,0,d,0,0)}
-sizeT();addEventListener('resize',sizeT);
-function drawThreads(t){tx.clearRect(0,0,TW,TH);for(const h of threads){const x0=h.x*TW;for(let y=-20;y<TH+20;y+=MOB?7:5){const x=x0+Math.sin(y*h.f+h.p+t*h.s)*h.a+Math.sin(y*.011+t*.3+h.p)*12;const k=.5+.5*Math.sin(y*.03+t*2*h.s+h.p*3);tx.fillStyle=`rgba(${190+50*k|0},${210+40*k|0},255,${.15+.6*k*k})`;tx.beginPath();tx.arc(x,y,h.w*(.5+k),0,6.283);tx.fill()}}}
-new IntersectionObserver(e=>{heroVis=e[0].isIntersecting}).observe($('#hero'));
-
-/* ---------- до/после ---------- */
-const cd=$('#cmpDull'),cg=$('#cmpGold');let CW,CH,cmpVis=false,split=.5,autoSweep=true;
-const hairs=[...Array(MOB?16:28)].map((_,i,a)=>({u:(i+.5)/a.length+(Math.random()-.5)*.02,len:.35+Math.random()*.25,bend:(Math.random()-.5)*.12,ph:Math.random()*6}));
-const parts=[...Array(40)].map(()=>({u:Math.random(),v:Math.random(),s:.02+Math.random()*.05,r:1+Math.random()*3}));
-function sizeC(){const d=Math.min(devicePixelRatio,1.5);CW=cd.clientWidth;CH=cd.clientHeight;for(const c of[cd,cg]){c.width=CW*d;c.height=CH*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}}
-sizeC();addEventListener('resize',sizeC);
-function skinY(u){return CH*(.8+.025*Math.sin(u*9))}
-function drawCmp(ctx,gold,t){const W=CW,H=CH;const g=ctx.createLinearGradient(0,0,0,H);if(gold){g.addColorStop(0,'#2a1c08');g.addColorStop(.6,'#6b4a14');g.addColorStop(1,'#2b1a06')}else{g.addColorStop(0,'#070c2a');g.addColorStop(.6,'#141c44');g.addColorStop(1,'#0a0f2c')}ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // кожа
- ctx.beginPath();ctx.moveTo(0,H);for(let u=0;u<=1.001;u+=.02)ctx.lineTo(u*W,skinY(u));ctx.lineTo(W,H);ctx.fillStyle=gold?'rgba(70,45,10,.9)':'rgba(40,46,80,.9)';ctx.fill();
- ctx.strokeStyle=gold?'rgba(255,210,120,.08)':'rgba(140,160,220,.07)';for(let x=0;x<W;x+=34)for(let y=H*.84;y<H;y+=30){ctx.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3;ctx.lineTo(x+(y/30%2?17:0)+10*Math.cos(a),y+10*Math.sin(a))}ctx.closePath();ctx.stroke()}
- for(const h of hairs){const x=h.u*W,y=skinY(h.u),L=H*h.len*(gold?1.25:.85),sw=Math.sin(t*.8+h.ph)*6;
-  ctx.strokeStyle=gold?'rgba(30,18,4,.9)':'rgba(200,205,230,.55)';ctx.lineWidth=gold?2:1;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+h.bend*W*.5+sw,y-L*.5,x+h.bend*W+sw*1.5,y-L);ctx.stroke();
-  if(gold){const r=ctx.createRadialGradient(x,y+10,0,x,y+10,26);r.addColorStop(0,'rgba(255,220,130,1)');r.addColorStop(.3,'rgba(255,180,60,.6)');r.addColorStop(1,'rgba(255,160,40,0)');ctx.fillStyle=r;ctx.beginPath();ctx.arc(x,y+10,26,0,6.283);ctx.fill()}
-  else{ctx.fillStyle='rgba(120,130,170,.7)';ctx.beginPath();ctx.ellipse(x,y+10,4,7,0,0,6.283);ctx.fill()}}
- if(gold)for(const p of parts){const y=((p.v-t*p.s)%1+1)%1;ctx.fillStyle=`rgba(255,215,120,${.25+.6*y})`;ctx.beginPath();ctx.arc(p.u*W,y*H*.8,p.r,0,6.283);ctx.fill()}
-}
-function setSplit(v){split=Math.max(.04,Math.min(.96,v));cg.style.clipPath=`inset(0 0 0 ${split*100}%)`;$('#handle').style.left=split*100+'%'}
-const cmpEl=$('#cmp');let drag=false;
-cmpEl.addEventListener('pointerdown',e=>{drag=true;autoSweep=false;setSplit((e.clientX-cmpEl.getBoundingClientRect().left)/cmpEl.clientWidth)});
-addEventListener('pointerup',()=>drag=false);
-cmpEl.addEventListener('pointermove',e=>{if(drag||e.pointerType=='mouse'){autoSweep=false;setSplit((e.clientX-cmpEl.getBoundingClientRect().left)/cmpEl.clientWidth)}});
-if(MOB)$('#cmphint').textContent='Двигайте линию — сравните до и после';
-new IntersectionObserver(e=>{cmpVis=e[0].isIntersecting}).observe($('#compare'));
-
-/* ---------- 3D ---------- */
-let has3D=!!window.THREE;
-try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))has3D=false}catch(e){has3D=false}
-if(!has3D)document.documentElement.classList.add('no3d');
-const S={x:-1.2,y:0,s:.6,ry:.6,rx:0,box:1,mol:0,pod:0,op:1};const T={...S};
-let render3D=()=>{};
-const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
-async function init3D(){
- const [thr,logo]=await Promise.all([loadImg('assets/bg-threads.jpg'),loadImg('assets/logo.png')]);
- const R=new THREE.WebGLRenderer({canvas:$('#gl'),alpha:true,antialias:true});
- R.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));R.outputColorSpace=THREE.SRGBColorSpace;
- const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,10);
- scene.add(new THREE.HemisphereLight(0xdfe8ff,0x1a2255,1.4));
- const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,4,6);scene.add(key);
- const rim=new THREE.DirectionalLight(0x6f8dff,2.5);rim.position.set(-5,2,-4);scene.add(rim);
- const warm=new THREE.PointLight(0xffd08a,8,12);warm.position.set(2,-1,3);scene.add(warm);
- const tex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
- const navyArt=(g,w,h)=>{const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#0b1a6a');gr.addColorStop(1,'#08113f');g.fillStyle=gr;g.fillRect(0,0,w,h);if(thr){g.globalCompositeOperation='screen';g.drawImage(thr,-w*.6,0,h*1.78,h);g.globalCompositeOperation='source-over'}};
- const txt=(g,s,x,y,size,col='#fff',wgt=700,font='Roboto Condensed')=>{g.fillStyle=col;g.font=`${wgt} ${size}px "${font}", Arial Narrow, sans-serif`;g.fillText(s,x,y)};
- const front=tex(512,1470,(g,w,h)=>{navyArt(g,w,h);g.fillStyle='#fff';g.beginPath();g.moveTo(0,h*.62);g.quadraticCurveTo(w*.6,h*.52,w,h*.36);g.lineTo(w,h*.42);g.quadraticCurveTo(w*.55,h*.6,0,h*.66);g.fill();
-  g.fillStyle='#fff';g.beginPath();g.arc(w*.86,h*.05,26,0,6.283);g.fill();txt(g,'G',w*.86-12,h*.05+12,34,'#1b2c8e',800);
-  if(logo)g.drawImage(logo,w*.06,h*.69,w*.88,w*.88*logo.height/logo.width);
-  ['ЛОСЬОН','ДЛЯ ПРИМЕНЕНИЯ','ПЕРЕД НАНЕСЕНИЕМ','МИНОКСИДИЛА'].forEach((s,i)=>txt(g,s,w*.07,h*.85+i*34,28,'#fff',500));txt(g,'60 мл',w*.68,h*.93,40);txt(g,'Glenmark',w*.36,h*.985,22,'#ff6b78',700,'Manrope')});
- const side=tex(512,1470,(g,w,h)=>{g.fillStyle='#1f4fc4';g.fillRect(0,0,w,h);txt(g,'ЛОСЬОН МИНОКСИПРО ГЛЕНМАРК',30,90,30);g.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<46;i++){const y=140+i*22;if(i%9==0){txt(g,['СПОСОБ ПРИМЕНЕНИЯ:','СОСТАВ (INCI):','УСЛОВИЯ ХРАНЕНИЯ:','МЕРЫ ПРЕДОСТОРОЖНОСТИ:','ТОЛЬКО ДЛЯ НАРУЖНОГО ПРИМЕНЕНИЯ'][i/9|0]||'',30,y+12,22)}else g.fillRect(30,y,w-60-(i*37%140),7)}
-  g.fillStyle='#fff';g.fillRect(w-200,h-200,170,110);g.fillStyle='#111';for(let x=0;x<150;x+=4)if((x*7)%3)g.fillRect(w-190+x,h-190,2,80);if(logo){g.save();g.translate(60,h-60);g.rotate(-Math.PI/2);g.drawImage(logo,0,0,380,130);g.restore()}});
- const label=tex(1024,420,(g,w,h)=>{navyArt(g,w,h);if(logo)g.drawImage(logo,w*.36,h*.12,w*.3,w*.3*logo.height/logo.width);['ЛОСЬОН ДЛЯ ПРИМЕНЕНИЯ','ПЕРЕД НАНЕСЕНИЕМ','МИНОКСИДИЛА'].forEach((s,i)=>txt(g,s,w*.37,h*.58+i*30,24,'#fff',500));txt(g,'60 мл',w*.57,h*.8,34);txt(g,'Glenmark',w*.45,h*.95,20,'#ff6b78',700,'Manrope')});
- const top=new THREE.MeshStandardMaterial({color:0x0b1a6a,roughness:.5});
- const sideM=new THREE.MeshStandardMaterial({map:side,roughness:.45});
- const pack=new THREE.Group(),inner=new THREE.Group();pack.add(inner);scene.add(pack);
- const box=new THREE.Mesh(new THREE.BoxGeometry(.82,2.36,.82),[sideM,sideM,top,top,new THREE.MeshStandardMaterial({map:front,roughness:.4}),sideM]);
- box.position.set(-.42,1.18,-.35);box.rotation.y=.35;inner.add(box);
- const bottle=new THREE.Group();inner.add(bottle);
- const prof=[[0,0],[.42,0],[.47,.05],[.47,1.5],[.43,1.68],[.3,1.82],[.17,1.9],[.17,2.02]].map(p=>new THREE.Vector2(p[0],p[1]));
- const glass=new THREE.Mesh(new THREE.LatheGeometry(prof,64),new THREE.MeshPhysicalMaterial({color:0xcfdcff,roughness:.08,metalness:0,transparent:true,opacity:.35,clearcoat:1,depthWrite:false}));
- const liq=new THREE.Mesh(new THREE.LatheGeometry([[0,.02],[.41,.02],[.455,.06],[.455,1.5],[.4,1.62],[0,1.62]].map(p=>new THREE.Vector2(p[0],p[1])),64),new THREE.MeshPhysicalMaterial({color:0xdcc596,roughness:.3,clearcoat:.6,sheen:.4}));
- const lab=new THREE.Mesh(new THREE.CylinderGeometry(.478,.478,.95,64,1,true,-1.45,2.9),new THREE.MeshStandardMaterial({map:label,roughness:.35,side:THREE.DoubleSide}));lab.position.y=.72;
- const white=new THREE.MeshStandardMaterial({color:0xf6f7fb,roughness:.35});
- const cap=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.3,40),white);cap.position.y=2.15;
- const head=new THREE.Mesh(new THREE.CylinderGeometry(.13,.15,.32,40),white);head.position.y=2.45;
- const noz=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.12,16),white);noz.rotation.x=Math.PI/2;noz.position.set(0,2.5,.15);
- bottle.add(liq,lab,glass,cap,head,noz);bottle.position.set(.3,0,.3);
- inner.position.y=-1.3;
- // подиум
- const pod=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.65,.24,80),new THREE.MeshStandardMaterial({color:0xf4f6fc,roughness:.25,metalness:.05}));pod.position.y=-1.43;pack.add(pod);
- // молекулы
- const mol=new THREE.Group();pack.add(mol);
- const gold=new THREE.MeshStandardMaterial({color:0xc9a050,metalness:.85,roughness:.28});
- const atom=new THREE.MeshStandardMaterial({color:0xeef2ff,roughness:.2,metalness:.1});
- const sg=new THREE.SphereGeometry(1,32,24);
- [[-1.6,.9,.6,.16],[1.7,1.1,.2,.2],[1.4,-.6,.8,.13],[-1.3,-.9,.9,.11],[.9,1.7,-.4,.12],[-.4,1.6,1,.09],[2,.1,-.6,.15],[-2,0,-.5,.14]].forEach(p=>{const m=new THREE.Mesh(sg,gold);m.position.set(p[0],p[1],p[2]);m.scale.setScalar(p[3]);m.userData.b=p[1];mol.add(m)});
- const stick=new THREE.CylinderGeometry(.018,.018,1,8);
- [[-1.9,1.5,-.3],[1.9,1.6,-.8],[2.1,-.9,-.2],[-1.8,-.4,.2]].forEach((c,j)=>{const gm=new THREE.Group();const pts=[...Array(5)].map((_,i)=>new THREE.Vector3(Math.cos(i*1.256)*.32,Math.sin(i*1.256)*.32,(i%2)*.1));pts.push(new THREE.Vector3(.65,.4,0));
-  pts.forEach((v,i)=>{const a=new THREE.Mesh(sg,atom);a.position.copy(v);a.scale.setScalar(.065);gm.add(a);const w=i==5?pts[0]:pts[(i+1)%5];const s=new THREE.Mesh(stick,atom);s.position.copy(v).add(w).multiplyScalar(.5);s.scale.y=v.distanceTo(w);s.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),w.clone().sub(v).normalize());gm.add(s)});
-  gm.position.set(...c);gm.rotation.set(j,j*2,0);gm.userData.r=.2+j*.07;mol.add(gm)});
- let mx=0,my=0,sx=0,sy=0;if(!MOB)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
- let vw=1,vh=1;function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();vh=2*10*Math.tan(15*Math.PI/180);vw=vh*cam.aspect}size();addEventListener('resize',size);
- render3D=(t)=>{for(const k in T)S[k]+=(T[k]-S[k])*(RM?1:.09);sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
-  const vis=S.op>.01;pack.visible=vis;if(!vis){R.render(scene,cam);return}
-  pack.position.set(S.x*vw,S.y*vh+Math.sin(t*1.1)*.04,0);pack.scale.setScalar(Math.max(.001,S.s*vh/2.7*S.op));
-  pack.rotation.set(S.rx+sy*.12,S.ry+sx*.5,0);
-  box.visible=S.box>.02;box.scale.setScalar(Math.max(.001,S.box));bottle.position.x=.3*S.box;bottle.position.z=.3*S.box;
-  pod.visible=S.pod>.02;pod.scale.set(S.pod,1,S.pod);pod.material.opacity=S.pod;
-  mol.visible=S.mol>.02;mol.scale.setScalar(Math.max(.001,S.mol));mol.rotation.y=-S.ry*.6-sx*.4;
-  mol.children.forEach((m,i)=>{if(m.userData.b!==undefined)m.position.y=m.userData.b+Math.sin(t+i)*.06;else m.rotation.z=t*m.userData.r});
-  R.render(scene,cam)};
-}
-
-/* ---------- сценарий по скроллу ---------- */
-const POSE=MOB?{
- hero0:{x:0,y:.2,s:.4,ry:.45,rx:0,box:1,mol:0,pod:0,op:1},
- hero1:{x:0,y:.24,s:.34,ry:-.3,rx:0,box:1,mol:1,pod:0,op:1},
- hide:{x:0,y:.4,s:.3,ry:-.3,rx:0,box:1,mol:0,pod:0,op:0},
- comp0:{x:0,y:.5,s:2.4,ry:0,rx:0,box:0,mol:0,pod:0,op:1},
- comp1:{x:0,y:-.06,s:.3,ry:6.28,rx:0,box:0,mol:.45,pod:0,op:1},
- app1:{x:0,y:.25,s:.32,ry:.4,rx:0,box:1,mol:0,pod:0,op:1},
- app2:{x:0,y:.25,s:.32,ry:-.6,rx:0,box:1,mol:0,pod:0,op:1},
- app3:{x:0,y:.25,s:.32,ry:2.7,rx:0,box:1,mol:0,pod:0,op:1}
-}:{
- hero0:{x:-.29,y:.14,s:.5,ry:.05,rx:0,box:1,mol:0,pod:0,op:1},
- hero1:{x:.23,y:0,s:.7,ry:-.35,rx:0,box:1,mol:1,pod:0,op:1},
- hide:{x:.3,y:.1,s:.5,ry:-.6,rx:0,box:1,mol:0,pod:0,op:0},
- comp0:{x:0,y:.5,s:2.7,ry:0,rx:0,box:0,mol:0,pod:0,op:1},
- comp1:{x:0,y:-.16,s:.52,ry:6.28,rx:0,box:0,mol:.62,pod:0,op:1},
- app1:{x:-.25,y:-.02,s:.7,ry:.45,rx:0,box:1,mol:0,pod:0,op:1},
- app2:{x:-.25,y:-.02,s:.7,ry:-.5,rx:0,box:1,mol:0,pod:0,op:1},
- app3:{x:-.25,y:-.02,s:.7,ry:2.75,rx:0,box:1,mol:0,pod:0,op:1},
- diag:{x:-.26,y:-.04,s:.72,ry:1.1,rx:0,box:1,mol:0,pod:0,op:1},
- adv:{x:.23,y:-.05,s:.6,ry:-.5,rx:.08,box:1,mol:0,pod:1,op:1},
- buy:{x:-.24,y:-.06,s:.6,ry:.5,rx:.08,box:1,mol:0,pod:1,op:1}
-};
-let anchors=[];
-const top=el=>el.getBoundingClientRect().top+scrollY;
-function poseAt(y){if(!anchors.length)return POSE.hero0;if(y<=anchors[0][0])return anchors[0][1];for(let i=1;i<anchors.length;i++){const[a,pa]=anchors[i-1],[b,pb]=anchors[i];if(y<=b){let k=(y-a)/Math.max(1,b-a);k=k*k*(3-2*k);const o={};for(const n in pa)o[n]=pa[n]+(pb[n]-pa[n])*k;return o}}return anchors[anchors.length-1][1]}
-
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- const vh=()=>innerHeight;
- // интро
- if(!RM){gsap.from('#biglogo',{y:60,opacity:0,duration:1.1,ease:'power3.out',delay:.2});gsap.from('.h-a .tr,.h-a .br,.h-a .mtag',{opacity:0,y:20,duration:1,delay:.5,stagger:.1})}
- // первый экран: логотип уходит в шапку, выходит главное сообщение
- const hdr=$('#hdr');
- const heroTL=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=120%',pin:true,scrub:.6,onUpdate:s=>hdr.classList.toggle("showlogo",s.progress>.35)}});
- heroTL.to('#biglogo',{scale:MOB?.25:.1,y:()=>-(innerHeight-120),opacity:0,ease:'power2.in',duration:.5},0)
-  .to('.h-a .tr,.h-a .br,.h-a .mtag,#shint',{opacity:0,y:-30,duration:.3},0)
-  .to('#hero .bg',{opacity:.25,scale:1,duration:1},0)
-  .to('#hb',{opacity:1,pointerEvents:'auto',duration:.4},.45).from('#hb .col>*',{y:40,opacity:0,stagger:.05,duration:.4},.45);
- ScrollTrigger.create({start:()=>innerHeight*1.3,end:'max',onToggle:s=>s.isActive&&hdr.classList.add('showlogo'),onLeaveBack:()=>hdr.classList.remove('showlogo')});
- // проблема/решение: карточка раскрывается на весь экран
- const cmpTL=gsap.timeline({scrollTrigger:{trigger:'#compare',start:'top top',end:'+=110%',pin:true,scrub:.6}});
- cmpTL.fromTo('#cmp',{clipPath:'inset(22% 28% 18% 28% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:.6,ease:'none'})
-  .to('.cmp .lbl,.cmp .hint,.cmp .note,.handle',{opacity:1,duration:.2,stagger:.03},.5).to({},{duration:.3});
- // компоненты: зум на этикетку, оборот, карточки с золотыми линиями
- const compTL=gsap.timeline({scrollTrigger:{trigger:'#comp',start:'top top',end:'+=170%',pin:true,scrub:.6,onRefresh:drawLines,onUpdate:s=>{if(s.progress>.6)drawLines()}}});
- compTL.from('#comp .head',{opacity:0,y:-20,duration:.2},.45).to('.ccard.c1',{opacity:1,duration:.15},.62);if(MOB)compTL.to('.ccard.c1',{opacity:0,duration:.1},.76);compTL.to('.ccard.c2',{opacity:1,duration:.15},MOB?.82:.72).fromTo('#glines',{opacity:0},{opacity:1,duration:.2},.66).to({},{duration:.15});
- // применение: шаги + таймер
- const nodes=$$('.node'),steps=$$('.step');let cur=-1;
- const appST=ScrollTrigger.create({trigger:'#app',start:'top top',end:'+=220%',pin:true,scrub:true,onUpdate:s=>{const p=s.progress,i=p<.3?0:p<.68?1:2;
-  if(i!=cur){cur=i;steps.forEach((e,j)=>e.classList.toggle('on',j==i));nodes.forEach((e,j)=>e.classList.toggle('on',j<=i))}
-  $('#rail').style.width=Math.min(100,p/.68*100)+'%';
-  const tp=Math.min(1,Math.max(0,(p-.32)/.32)),sec=Math.round(600*(1-tp));$('#timer').textContent=`${sec/60|0}:${String(sec%60).padStart(2,'0')}`;$('#tring').style.strokeDashoffset=339.3*tp}});
- // появления
- $$('.reveal').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
- // преимущества по одному + линии к упаковке
- $$('#alist li').forEach((li,i)=>gsap.fromTo(li,{opacity:0,x:-30,'--ln':0},{opacity:1,x:0,'--ln':1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:li,start:'top 85%'}}));
- ScrollTrigger.create({trigger:'#bars',start:'top 80%',once:true,onEnter:()=>$$('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')});
- // шапка: белая на светлых секциях, активный пункт меню
-
- // якоря позы упаковки
- function buildAnchors(){const P=POSE,h=vh(),st=id=>ScrollTrigger.getAll().find(s=>s.pin&&s.trigger&&s.trigger.id==id);
-  const hS=st('hero'),cS=st('compare'),kS=st('comp'),aS=appST;
-  const A=[[0,P.hero0],[hS.start+(hS.end-hS.start)*.3,P.hero0],[hS.end,P.hero1],[hS.end+h*.35,P.hide],[cS.start,P.hide],
-   [kS.start-h*.25,P.hide],[kS.start+(kS.end-kS.start)*.05,P.comp0],[kS.start+(kS.end-kS.start)*.6,P.comp1],[kS.end,P.comp1],
-   [aS.start-h*.15,P.app1],[aS.start+(aS.end-aS.start)*.28,P.app1],[aS.start+(aS.end-aS.start)*.38,P.app2],[aS.start+(aS.end-aS.start)*.68,P.app2],[aS.start+(aS.end-aS.start)*.8,P.app3],[aS.end,P.app3]];
-  if(MOB){A.push([aS.end+h*.5,P.hide])}else{const d=top($('#diag')),ad=top($('#adv')),sc=top($('#sci')),b=top($('#buy'));
-   A.push([d,P.diag],[d+h*.4,P.diag],[ad,P.adv],[ad+h*.5,P.adv],[sc,P.hide],[b-h*.4,P.hide],[b,P.buy])}
-  anchors=A.sort((a,b)=>a[0]-b[0])}
- ScrollTrigger.addEventListener('refresh',buildAnchors);
- ScrollTrigger.refresh();
-}
-/* золотые линии от флакона к карточкам */
-function drawLines(){if(MOB)return;const svg=$('#glines'),W=innerWidth,H=innerHeight,cx=W/2,cy=H*.58;let s='';
- $$('.ccard').forEach((c,i)=>{const r=c.getBoundingClientRect(),sr=$('#comp').getBoundingClientRect();const x=i?r.left-sr.left:r.right-sr.left,y=r.top-sr.top+40,bx=cx+(i?60:-60),by=cy+(i?40:-80);
-  s+=`<path d="M${bx},${by} C${(bx+x)/2},${by-60} ${(bx+x)/2},${y+40} ${x},${y}"/><circle cx="${bx}" cy="${by}" r="4"/><circle cx="${x}" cy="${y}" r="3"/>`});svg.innerHTML=s}
-
-/* ---------- шапка: светлая на белых секциях, активный пункт ---------- */
-const SECS=$$('main>section'),NAV=$$('.nav a'),HDR=$('#hdr');let lastY=-1,lastSec=null;
-function navSync(){if(scrollY==lastY)return;lastY=scrollY;const y=MOB?30:40;const sec=SECS.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(!sec||sec==lastSec)return;lastSec=sec;HDR.classList.toggle('onlight',sec.classList.contains('light'));NAV.forEach(a=>a.classList.toggle('on',a.dataset.g==sec.dataset.g))}
-/* ---------- цикл ---------- */
-let t0=performance.now();
-function loop(now){const t=(now-t0)/1000;
- if(heroVis&&!RM)drawThreads(t);
- if(cmpVis){if(autoSweep&&!RM)setSplit(.5+.18*Math.sin(t*.9));drawCmp(cd.getContext('2d'),false,t);drawCmp(cg.getContext('2d'),true,t)}
- navSync();Object.assign(T,poseAt(scrollY));render3D(t);requestAnimationFrame(loop)}
-if(RM)drawThreads(0);
-(has3D?init3D():Promise.resolve()).catch(e=>{console.warn(e);document.documentElement.classList.add('no3d')}).finally(()=>requestAnimationFrame(loop));
-document.fonts&&document.fonts.ready.then(()=>window.ScrollTrigger&&ScrollTrigger.refresh());
-}
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>
