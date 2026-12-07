@@ -295,7 +295,6 @@ footer p{opacity:.6;max-width:560px}
  .biglogo{width:calc(100% - 32px);left:16px;bottom:40px}
  .h-a .mtag{display:block!important;position:absolute;left:16px;right:16px;bottom:calc(64px + 34vw)}
  .cmp .note{display:none}
- .cmp .r{top:auto;bottom:calc(var(--disc) + 56px)}
  .static-pack img{max-height:44vh;width:auto;max-width:100%}
  .h-b{align-items:flex-end;padding-bottom:30px}
  .h-b h1{font-size:clamp(40px,11vw,60px)}
@@ -348,11 +347,27 @@ footer p{opacity:.6;max-width:560px}
  .h-a .br,.h-a .mtag{animation:intro 1s .65s backwards cubic-bezier(.2,.7,.2,1)}
 }
 @media (max-width:900px){
- .cmp .r .tag{white-space:nowrap;font-size:10px;padding:4px 7px;letter-spacing:.03em}
- .cmp .lbl.r{max-width:62vw}
  .cmp .hint{left:16px;right:auto;text-align:left;max-width:44vw;font-size:10px;line-height:1.5;bottom:calc(var(--disc) + 16px)}
  .node:last-child span{right:0}
  .node:first-child span{left:0}
  .appcol{padding-bottom:76px}
 }
 h2.eyebrow{font-size:15px;font-weight:400;line-height:normal;text-wrap:initial}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.hbg .bg{will-change:transform}
+@media (max-width:900px){
+ /* «Проблема и решение» на телефоне: обе подписи сверху, как в записи прототипа */
+ .cmp .lbl{top:calc(var(--hh) + 18px);max-width:43vw}
+ .cmp .lbl.r{top:calc(var(--hh) + 18px)}
+ .cmp .tag{font-size:11px;padding:5px 8px;line-height:1.25}
+ .cmp .r .tag{max-width:36vw;text-align:right}
+ .cmp h2{font-size:clamp(24px,7.4vw,36px);margin:12px 0 8px}
+ .cmp .lbl p{font-size:12px;line-height:1.5}
+ .handle i{top:46%}
+ /* первый экран: логотип на 72% ширины, слоган над ним */
+ .biglogo{width:72%;left:16px;bottom:34px}
+ .h-a .mtag{bottom:calc(52px + 25vw)}
+}
+@media (max-width:900px){.scrollhint{display:none}}
