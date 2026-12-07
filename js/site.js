@@ -10,18 +10,18 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- блог и площадки (заглушки) ---------- */
 const art=[
-`<rect width="160" height="100" fill="#0c1d7a"/><circle cx="80" cy="30" r="60" fill="#2448d0" opacity=".35"/><path d="M58 100V78c-8-4-12-14-10-26 3-18 18-28 34-26 16 2 26 16 24 32-1 8-5 14-10 18v24z" fill="#050d40"/><g stroke="#8fb0ff" stroke-width=".8" opacity=".7">${[...Array(9)].map((_,i)=>`<path d="M${62+i*5} ${30-Math.sin(i/8*3.14)*8}v-${6+i%3*3}"/>`).join('')}</g>`,
-`<rect width="160" height="100" fill="#0a1660"/><path d="M0 78q40-10 80 0t80 0v22H0z" fill="#1d2a6e"/>${[20,45,70,95,120,145].map((x,i)=>`<path d="M${x} 80q${i%2?4:-4}-30 ${i%2?-2:3}-62" stroke="${i>2?'#e7c27a':'#c8cde6'}" stroke-width="1.2" fill="none"/><ellipse cx="${x}" cy="82" rx="3" ry="5" fill="${i>2?'#f3c766':'#6a7299'}"/>`).join('')}`,
-`<rect width="160" height="100" fill="#1d3fc4"/><path d="M14 80C40 30 70 20 96 30s34 30 52 50" stroke="#fff" stroke-width="2" fill="none"/><path d="M96 30c20 0 36 4 50 -14" stroke="#ff5a67" stroke-width="2" stroke-dasharray="4 4" fill="none"/><circle cx="96" cy="30" r="4" fill="#fff"/><circle cx="146" cy="16" r="4" fill="#ff5a67"/>`,
-`<rect width="160" height="100" fill="#0c1d7a"/><path d="M92 6l10 6-24 40-6-4z" fill="#e6ebff"/><path d="M76 48l-6 10 4 2 6-10z" fill="#d7192a"/><path d="M72 66c5 8 8 12 8 16a8 8 0 0 1-16 0c0-4 3-8 8-16z" fill="#f3c766"/><text x="118" y="80" fill="#fff" font-family="Roboto Condensed" font-weight="800" font-size="16">1 МЛ</text>`];
-const POSTS=[['Основы','Что такое андрогенетическая алопеция','4 мин'],['Механизм','Почему миноксидил работает не у всех','5 мин'],['Терапия','Толерантность к миноксидилу: что это и что делать','7 мин'],['Применение','Как правильно наносить миноксидил','4 мин']];
-$('#posts').innerHTML=POSTS.map((p,i)=>`<a class="post" href="#blog"><svg viewBox="0 0 160 100" role="img" aria-label="${p[0]}">${art[i]}<rect x="8" y="8" rx="3" width="${p[0].length*5+12}" height="13" fill="rgba(255,255,255,.18)"/><text x="14" y="18" fill="#fff" font-size="7" font-family="Manrope">${p[0]}</text></svg><div><h3>${p[1]}</h3><small>Статья · ${p[2]}</small></div></a>`).join('');
+`<defs><linearGradient id="pa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3fb8"/><stop offset="1" stop-color="#0b1c74"/></linearGradient><radialGradient id="pa2" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#3f6bf0" stop-opacity=".55"/><stop offset="1" stop-color="#3f6bf0" stop-opacity="0"/></radialGradient></defs><rect width="160" height="100" fill="url(#pa)"/><rect width="160" height="100" fill="url(#pa2)"/><path d="M126 34l8 4.6v9.2l-8 4.6-8-4.6v-9.2zM30 70l6 3.4v6.8l-6 3.4-6-3.4v-6.8z" fill="none" stroke="#7f9cff" stroke-width=".5" opacity=".45"/><path d="M56 100V84c-9-5-14-16-12-28 3-17 18-28 36-26s30 16 28 33c-1 9-6 16-12 20v17z" fill="#07124f"/><circle cx="80" cy="38" r="15" fill="none" stroke="#b9c8ff" stroke-width=".6" stroke-dasharray="2 2.4" opacity=".8"/><g stroke="#9fb6ff" stroke-width=".9" stroke-linecap="round" opacity=".85">${[...Array(17)].map((_,i)=>{const a=-2.75+i*.148,x=80+Math.cos(a)*33,y=58+Math.sin(a)*30,l=5+(i*7%5)*1.6;return `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l-1.5).toFixed(1)}"/>`}).join('')}</g>`,
+`<defs><linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a94"/><stop offset="1" stop-color="#08124e"/></linearGradient><radialGradient id="pb2"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff9a2e" stop-opacity=".7"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient></defs><rect width="160" height="100" fill="url(#pb)"/><path d="M0 70q40-7 80 0t80 0v30H0z" fill="#0d1a63"/><path d="M0 70q40-7 80 0t80 0" fill="none" stroke="#3d55c4" stroke-width=".6"/>${[36,68,102,138].map((x,i)=>`<path d="M${x} 80q${i%2?5:-5}-34 ${i%2?-3:4}-70" stroke="#f1dca4" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="82" r="10" fill="url(#pb2)"/><ellipse cx="${x}" cy="82" rx="2.6" ry="4.4" fill="#ffe1a0"/><circle cx="${x+(i%2?2:-2)}" cy="${44+i%2*8}" r="1.7" fill="#ffd66e"/>${i<3?`<ellipse cx="${x+19}" cy="84" rx="2" ry="3.6" fill="#55609a"/><path d="M${x+19} 81q2-12 0-22" stroke="#7f8bc4" stroke-width=".8" fill="none"/>`:''}`).join('')}`,
+`<defs><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e45cc"/><stop offset="1" stop-color="#0f2590"/></linearGradient></defs><rect width="160" height="100" fill="url(#pc)"/><g stroke="#fff" stroke-width=".4" opacity=".16">${[26,42,58,74].map(y=>`<path d="M14 ${y}h132"/>`).join('')}</g><path d="M14 86h132M14 86V14" stroke="#fff" stroke-width=".6" opacity=".35" fill="none"/><path d="M16 80C40 76 54 34 82 30" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M82 30c22 2 40 22 60 46" stroke="#ff5a67" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M82 30c22-6 40-8 60-10" stroke="#ffd66e" stroke-width="1.2" stroke-dasharray="2.5 3" fill="none"/><circle cx="82" cy="30" r="3.2" fill="#fff"/><circle cx="142" cy="76" r="3" fill="#ff5a67"/><circle cx="142" cy="20" r="2.6" fill="#ffd66e"/>`,
+`<defs><linearGradient id="pd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d43c8"/><stop offset="1" stop-color="#0c1f80"/></linearGradient></defs><rect width="160" height="100" fill="url(#pd)"/><g stroke="#8fa8ff" stroke-width=".8" stroke-linecap="round" opacity=".55" fill="none">${[...Array(15)].map((_,i)=>`<path d="M${8+i*10.4} 88q${i%2?2:-2}-7 ${i%2?-1:1}-${11+i%3*3}"/>`).join('')}</g><path d="M106 4l9 5-4 9-9-5z" fill="#d7192a"/><path d="M101.5 13.5l9 5-13 26-5-2.8z" fill="#e9eeff" opacity=".92"/><path d="M92.5 41.7l5 2.8-4.5 7z" fill="#cfd8ff"/><path d="M88 60c4.6 7 7 10.6 7 14a7 7 0 0 1-14 0c0-3.4 2.4-7 7-14z" fill="#f3c766"/><path d="M85 73a3.4 3.4 0 0 0 2.6 3.6" stroke="#fff" stroke-width=".8" fill="none" opacity=".7" stroke-linecap="round"/><text x="108" y="80" fill="#fff" font-family="Roboto Condensed" font-weight="800" font-size="17">1 МЛ</text>`];
+const POSTS=[['Основы','Что такое андрогенетическая алопеция','6 мин'],['Терапия','Почему миноксидил работает не у всех','5 мин'],['Терапия','Толерантность к миноксидилу: что это и что делать','7 мин'],['Применение','Как правильно наносить миноксидил','4 мин']];
+$('#posts').innerHTML=POSTS.map((p,i)=>`<a class="post" href="#blog"><svg viewBox="0 0 160 100" role="img" aria-label="${p[0]}">${art[i]}<rect x="8" y="8" rx="5.5" width="${p[0].length*4.5+11}" height="11" fill="rgba(255,255,255,.2)"/><text x="13.5" y="15.6" fill="#fff" font-size="5.4" font-weight="600" letter-spacing=".4" font-family="Manrope">${p[0].toUpperCase()}</text></svg><div><h3>${p[1]}</h3><small>Статья · ${p[2]}</small></div></a>`).join('');
 
 const UTM=s=>`utm_source=minoxipro&utm_medium=referral&utm_campaign=where_to_buy&utm_content=${s}`;
 const Q=encodeURIComponent('МиноксиПРО Гленмарк');
 const SHOP=(id,url,wm)=>`<a class="shop" href="${url}${url.includes('?')?'&':'?'}${UTM(id)}" target="_blank" rel="noopener" data-shop="${id}"><span class="wm">${wm}</span><i>→</i></a>`;
-$('#shopsA').innerHTML=SHOP('ozon',`https://www.ozon.ru/search/?text=${Q}`,'<span style="color:#005bff;font-size:1.25em;letter-spacing:.02em">OZON</span>')+SHOP('yamarket',`https://market.yandex.ru/search?text=${Q}`,'<span style="color:#fc3f1d">●</span><span style="color:#fed42b">●</span> Маркет');
-$('#shopsB').innerHTML=SHOP('aptekaru',`https://apteka.ru/search/?q=${Q}`,'<span style="color:#1d4fb8;font-weight:700">apteka</span><span style="color:#e3262f;font-weight:700">.ru</span>')+SHOP('zdravcity',`https://zdravcity.ru/search/?what=${Q}`,'здравсити<span style="color:#ff7a1a">♥</span>')+SHOP('polza',`https://polza.ru/search/?query=${Q}`,'<span style="color:#5c6a8a">polza</span><span style="color:#9aa6c4;font-weight:500">ru</span>')+SHOP('eapteka',`https://www.eapteka.ru/search/?q=${Q}`,'<span style="color:#5a7cf0">✚</span> <span style="color:#3a54c4">ЕАПТЕКА</span>');
+$('#shopsA').innerHTML=SHOP('ozon',`https://www.ozon.ru/search/?text=${Q}`,'<span style="color:#005bff;font-size:1.3em;letter-spacing:.03em;font-weight:800">OZON</span>')+SHOP('yamarket',`https://market.yandex.ru/search?text=${Q}`,'<span class="ym"><b style="background:#fc3f1d;color:#fff">Я</b><b style="background:#ffd426;color:#222;margin-left:-.28em">М</b></span><span style="font-style:italic;letter-spacing:-.02em">Маркет</span>');
+$('#shopsB').innerHTML=SHOP('aptekaru',`https://apteka.ru/search/?q=${Q}`,'<span style="color:#1d4fb8;font-weight:700">apteka</span><span style="color:#e3262f;font-weight:700">.ru</span>')+SHOP('zdravcity',`https://zdravcity.ru/search/?what=${Q}`,'здравсити<span style="color:#ff7a1a">♥</span>')+SHOP('polza',`https://polza.ru/search/?query=${Q}`,'<span style="color:#5c6a8a">polza</span><span style="color:#9aa6c4;font-weight:500">ru</span>')+SHOP('eapteka',`https://www.eapteka.ru/search/?q=${Q}`,'<svg viewBox="0 0 24 24" style="width:1.05em;height:1.05em;vertical-align:-.16em;margin-right:.22em" fill="none" stroke="#6a8ff2" stroke-width="2.2" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg><span style="color:#5b84ee;font-weight:600;letter-spacing:.02em">ЕАПТЕКА</span>');
 $$('.shop').forEach(a=>a.addEventListener('click',()=>goal('buy_'+a.dataset.shop)));
 $$('[data-buy]').forEach(a=>a.addEventListener('click',()=>goal('where_to_buy_click')));
 
@@ -41,15 +41,28 @@ $$('.opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('
 
 /* ---------- меню ---------- */
 const menu=$('#menu'),burger=$('#burger');
-burger.onclick=()=>{const o=menu.classList.toggle('open');burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
-$$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.classList.remove('x');document.body.style.overflow=''});
+const setMenu=o=>{menu.classList.toggle('open',o);burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('mopen',o);document.body.style.overflow=o?'hidden':''};
+burger.onclick=()=>setMenu(!menu.classList.contains('open'));
+$$('#menu a').forEach(a=>a.onclick=()=>setMenu(false));
+addEventListener('keydown',e=>{if(e.key=='Escape')setMenu(false)});
 
 /* ---------- нити на первом экране ---------- */
 const tc=$('#threads'),tx=tc.getContext('2d');let TW,TH,heroVis=true;
-const TH_N=MOB?9:15,TR=rng(3),threads=[...Array(TH_N)].map((_,i)=>({x:.3+.7*i/TH_N+TR()*.05,a:30+TR()*70,f:.002+TR()*.003,p:TR()*6,s:.2+TR()*.4,w:.6+TR()}));
+// три плана глубины: дальний размытый, средний, ближний с бегущими яркими «бусинами»
+const TR=rng(3),spr=(blur)=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(blur?.25:.42,'rgba(225,235,255,'+(blur?.55:.95)+')');gr.addColorStop(blur?.6:.6,'rgba(150,180,255,'+(blur?.22:.18)+')');gr.addColorStop(1,'rgba(120,150,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return c},SPR=[spr(true),spr(false)];
+const mkT=(n,z)=>[...Array(n)].map((_,i)=>({z,x:(i+.5+(TR()-.5)*.9)/n,a1:(z==0?.05:z==1?.04:.055)+TR()*(z==2?.09:.06),f1:3.2+TR()*3.4,p1:TR()*6.283,s1:(.18+TR()*.24)*(TR()<.5?-1:1),a2:.008+TR()*.018,f2:5+TR()*5,p2:TR()*6.283,s2:.25+TR()*.3,r:z==0?5+TR()*5:z==1?1.5+TR()*1.3:1.7+TR()*1.2,al:z==0?.1+TR()*.1:z==1?.3+TR()*.25:.6+TR()*.3,bp:TR(),bs:(.05+TR()*.07)*(TR()<.5?-1:1),bw:.1+TR()*.1,st:z==0?16:z==1?9:7}));
+const threads=MOB?[...mkT(4,0),...mkT(6,1),...mkT(3,2)]:[...mkT(7,0),...mkT(11,1),...mkT(5,2)];
+let tmx=0,tsx=0;if(!MOB)addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5});
 function sizeT(){const d=Math.min(devicePixelRatio||1,2);TW=tc.clientWidth;TH=tc.clientHeight;tc.width=TW*d;tc.height=TH*d;tx.setTransform(d,0,0,d,0,0)}
 sizeT();addEventListener('resize',sizeT);
-function drawThreads(t){tx.clearRect(0,0,TW,TH);for(const h of threads){const x0=h.x*TW;for(let y=-20;y<TH+20;y+=MOB?7:5){const x=x0+Math.sin(y*h.f+h.p+t*h.s)*h.a+Math.sin(y*.011+t*.3+h.p)*12;const k=.5+.5*Math.sin(y*.03+t*2*h.s+h.p*3);tx.fillStyle=`rgba(${190+50*k|0},${210+40*k|0},255,${.15+.6*k*k})`;tx.beginPath();tx.arc(x,y,h.w*(.5+k),0,6.283);tx.fill()}}}
+function drawThreads(t){tx.clearRect(0,0,TW,TH);tsx+=(tmx-tsx)*.04;tx.globalCompositeOperation='lighter';
+ for(const h of threads){const par=tsx*(h.z==0?-14:h.z==1?-30:-60),x0=h.x*TW+par,S=SPR[h.z==0?0:1];
+  for(let y=-30;y<TH+30;y+=h.st){const u=y/TH,x=x0+TW*(h.a1*Math.sin(u*h.f1+h.p1+t*h.s1)+h.a2*Math.sin(u*h.f2+h.p2-t*h.s2));
+   // бегущая яркая зона вдоль нити и мелкое мерцание точек
+   let d=((u-h.bp-t*h.bs)%1+1.5)%1-.5;const bead=Math.exp(-d*d/(h.bw*h.bw)),tw=.75+.25*Math.sin(y*.21+t*1.7+h.p2);
+   const r=h.r*(h.z==2?.55+1.9*bead:h.z==1?.7+.9*bead:1)*tw,a=Math.min(1,h.al*(h.z==0?1:.35+1.1*bead)*tw);
+   if(a<.03)continue;tx.globalAlpha=a;tx.drawImage(S,x-r*2,y-r*2,r*4,r*4)}}
+ tx.globalAlpha=1;tx.globalCompositeOperation='source-over'}
 new IntersectionObserver(e=>{heroVis=e[0].isIntersecting}).observe($('#hero'));
 
 /* ---------- «Проблема и решение»: иллюстрация в полном разрешении экрана ---------- */
@@ -152,11 +165,11 @@ async function init3D(){
  const frontT=front?new THREE.Texture(front):tex(400,1272,(g,w,h)=>{g.fillStyle='#14153a';g.fillRect(0,0,w,h);threadsArt(g,0,0,w,h*.6,26,2,1)});
  if(front){frontT.colorSpace=THREE.SRGBColorSpace;frontT.anisotropy=aniso;frontT.needsUpdate=true}
  // сторона с текстом — по тексту с настоящей пачки
- const side=tex(640,2032,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2d66c8');gr.addColorStop(1,'#1c4aa8');g.fillStyle=gr;g.fillRect(0,0,w,h);
+ const side=tex(640,2032,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#1b4f9c');gr.addColorStop(1,'#123a7c');g.fillStyle=gr;g.fillRect(0,0,w,h);
   g.fillStyle='#fff';g.beginPath();g.arc(w-78,96,40,0,6.283);g.fill();g.fillStyle='#1c2f8f';g.font=F(800,56);g.fillText('G',w-95,116);
   let y=230;const x=36,mw=w-72;g.fillStyle='#fff';
-  for(const [k,t] of SIDE){if(k=='b'){y+=14;g.font=F(800,25);y=para(g,t,x,y,mw,30)}else if(k=='p'){g.font=F(500,23);y=para(g,t,x,y,mw,28)}else if(k=='l'){g.font=F(500,23);g.fillRect(x+2,y-12,7,7);y=para(g,t,x+22,y,mw-22,28)}else{y+=20;g.lineWidth=2.5;g.strokeStyle='#fff';g.strokeRect(x,y-30,mw,46);g.font=F(800,24);g.fillText(t,x+14,y+2);y+=52}}
-  y+=18;g.font=F(800,25);g.fillText('МЕРЫ',x,y);g.fillText('ПРЕДОСТОРОЖНОСТИ:',x,y+30);g.font=F(500,23);para(g,'Избегать попадания в глаза. В случае попадания в глаза немедленно промыть большим количеством воды',x,y+60,mw*.5,28);
+  for(const [k,t] of SIDE){if(k=='b'){y+=16;g.font=F(800,30);y=para(g,t,x,y,mw,35)}else if(k=='p'){g.font=F(500,27);y=para(g,t,x,y,mw,32)}else if(k=='l'){g.font=F(500,27);g.fillRect(x+2,y-14,8,8);y=para(g,t,x+24,y,mw-24,32)}else{y+=22;g.lineWidth=2.5;g.strokeStyle='#fff';g.strokeRect(x,y-34,mw,52);g.font=F(800,27);g.fillText(t,x+14,y+2);y+=58}}
+  y+=18;g.font=F(800,28);g.fillText('МЕРЫ',x,y);g.fillText('ПРЕДОСТОРОЖНОСТИ:',x,y+33);g.font=F(500,25);para(g,'Избегать попадания в глаза. В случае попадания в глаза немедленно промыть большим количеством воды',x,y+66,mw*.52,30);
   const bx=w*.6,by=y-10,bw=w*.34,bh=250;g.fillStyle='#fff';g.fillRect(bx,by,bw,bh);g.fillStyle='#111';const BR=rng(9);for(let yy=by+14;yy<by+bh-14;){const t2=2+BR()*5|0;g.fillRect(bx+48,yy,bw-64,t2);yy+=t2+2+BR()*4}g.save();g.translate(bx+34,by+bh-16);g.rotate(-Math.PI/2);g.font=F(500,20);g.fillText('4 610044 700062',0,0);g.restore();
   g.fillStyle='#fff';g.fillRect(0,h-88,w,88);glenmark(g,w/2+20,h-30,34)});
  const side2=tex(640,2032,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#15173f');gr.addColorStop(.55,'#1b3fae');gr.addColorStop(1,'#2a62c4');g.fillStyle=gr;g.fillRect(0,0,w,h);threadsArt(g,0,0,w,h-88,26,4,1.6);
@@ -178,30 +191,30 @@ async function init3D(){
  const pack=new THREE.Group(),inner=new THREE.Group();pack.add(inner);scene.add(pack);
  const M=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.5,metalness:0,envMapIntensity:.55},o));
  const box=new THREE.Mesh(new THREE.BoxGeometry(.74,2.35,.74),[M({map:side2}),M({map:side}),M({map:topT}),M({color:0x17193f}),M({map:frontT,roughness:.42}),M({map:frontT})]);
- box.position.set(-.42,1.175,-.12);box.rotation.y=.68;inner.add(box);
+ box.position.set(-.45,1.175,-.12);box.rotation.y=.66;inner.add(box);
  const bottle=new THREE.Group();inner.add(bottle);
  const V=a=>a.map(p=>new THREE.Vector2(p[0],p[1]));
- const liq=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[.3,0],[.34,.035],[.35,.1],[.35,1.667],[0,1.667]]),72),new THREE.MeshPhysicalMaterial({color:0xd2bf97,roughness:.32,clearcoat:.55,clearcoatRoughness:.25}));
- const glass=new THREE.Mesh(new THREE.LatheGeometry(V([[.352,1.6],[.352,1.866],[.31,1.975],[.2,2.05],[.14,2.08],[.14,2.11]]),72),new THREE.MeshPhysicalMaterial({color:0xb4c2ea,roughness:.12,transparent:true,opacity:.5,clearcoat:1,side:THREE.DoubleSide,depthWrite:false}));
+ const liq=new THREE.Mesh(new THREE.LatheGeometry(V([[0,0],[.3,0],[.34,.035],[.35,.1],[.35,1.667],[0,1.667]]),72),new THREE.MeshPhysicalMaterial({color:0xb3a488,roughness:.6,clearcoat:.18,clearcoatRoughness:.4}));
+ const glass=new THREE.Mesh(new THREE.LatheGeometry(V([[.352,1.6],[.352,1.866],[.31,1.975],[.2,2.05],[.14,2.08],[.14,2.11]]),72),new THREE.MeshPhysicalMaterial({color:0xa9bbff,roughness:.1,transparent:true,opacity:.2,clearcoat:.6,envMapIntensity:.55,side:THREE.DoubleSide,depthWrite:false}));
  const lab=new THREE.Mesh(new THREE.CylinderGeometry(.356,.356,.983,72,1,true,Math.PI,Math.PI*2),M({map:label,roughness:.38}));lab.position.y=.8275;
  const white=M({color:0xf7f8fc,roughness:.22,envMapIntensity:.9});
  const collar=new THREE.Mesh(new THREE.CylinderGeometry(.176,.176,.15,48),white);collar.position.y=2.165;
  const head=new THREE.Mesh(new THREE.CylinderGeometry(.118,.122,.35,48),white);head.position.y=2.415;
  const noz=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.03,16),M({color:0x2a2f45}));noz.rotation.z=Math.PI/2;noz.position.set(-.112,2.49,.04);
- bottle.add(liq,lab,glass,collar,head,noz);bottle.position.set(.42,0,.22);
+ bottle.add(liq,lab,glass,collar,head,noz);bottle.position.set(.45,0,.22);
  inner.position.y=-1.3;
  // подиум с тенью и светящаяся подложка
  const radial=(c0,c1)=>tex(256,256,(g,w)=>{const gr=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.fillRect(0,0,w,w)});
  const pod=new THREE.Group();pack.add(pod);
- const podM=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.6,.22,96),M({color:0xf5f7fd,roughness:.3}));podM.position.y=-1.412;pod.add(podM);
- const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.25,48),new THREE.MeshBasicMaterial({map:radial('rgba(10,20,70,.42)','rgba(10,20,70,0)'),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.299;pod.add(shadow);
+ const podM=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.37,.2,96),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.55,metalness:0,envMapIntensity:.12,emissive:0xb9bfd6,emissiveIntensity:.42}));podM.position.y=-1.412;pod.add(podM);
+ const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.05,48),new THREE.MeshBasicMaterial({map:radial('rgba(10,20,70,.4)','rgba(10,20,70,0)'),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.299;pod.add(shadow);
  const pad=new THREE.Mesh(new THREE.CircleGeometry(2.1,64),new THREE.MeshBasicMaterial({map:radial('rgba(120,160,255,.55)','rgba(90,130,255,0)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));pad.rotation.x=-Math.PI/2;pad.position.y=-1.3;pack.add(pad);
  // молекулы и золотые сферы
  const mol=new THREE.Group();pack.add(mol);
- const gold=M({color:0xd9a94e,metalness:1,roughness:.2,envMapIntensity:1.5}),atom=M({color:0xeef2ff,roughness:.15,metalness:.1,envMapIntensity:1}),sg=new THREE.SphereGeometry(1,32,24);
- [[-1.25,.75,.2,.085],[1.35,.95,.1,.1],[1.15,-.5,.3,.07],[-1.05,-.78,.3,.06],[.75,1.42,-.2,.065],[-.62,1.3,.3,.05],[1.62,.1,-.2,.08],[-1.58,.05,-.2,.075],[.55,-1.02,.35,.045]].forEach(p=>{const m=new THREE.Mesh(sg,gold);m.position.set(p[0],p[1],p[2]);m.scale.setScalar(p[3]);m.userData.b=p[1];mol.add(m)});
+ const gold=M({color:0xe3c079,metalness:.25,roughness:.36,envMapIntensity:.7,emissive:0x6b4a12,emissiveIntensity:.35}),atom=M({color:0xeef2ff,roughness:.15,metalness:.1,envMapIntensity:1}),sg=new THREE.SphereGeometry(1,32,24);
+ [[-1.25,.75,.2,.085],[1.35,.95,.1,.1],[1.15,-.5,.3,.07],[-1.05,-.78,.3,.06],[.75,1.42,-.2,.065],[-.62,1.3,.3,.05],[1.62,.1,-.2,.08],[-1.58,.05,-.2,.075],[.55,-1.02,.35,.045]].forEach(p=>{const m=new THREE.Mesh(sg,gold);m.position.set(p[0],p[1],p[2]);m.scale.setScalar(p[3]*(MOB?1:1.35));m.userData.b=p[1];mol.add(m)});
  const stick=new THREE.CylinderGeometry(.011,.011,1,8),up=new THREE.Vector3(0,1,0);
- [[-1.32,1.2,-.1],[1.48,1.4,-.2],[1.55,-.78,0],[-1.42,-.38,.1],[-.92,.32,.2],[1.02,.3,.2]].forEach((c,j)=>{const gm=new THREE.Group(),pts=[...Array(5)].map((_,i)=>new THREE.Vector3(Math.cos(i*1.256)*.16,Math.sin(i*1.256)*.16,(i%2)*.05));pts.push(new THREE.Vector3(.34,.21,0));
+ [[-1.32,1.2,-.1],[1.48,1.4,-.2],[1.3,-.9,0],[-1.42,-.38,.1],[-.92,.32,.2],[1.02,.3,.2]].forEach((c,j)=>{const gm=new THREE.Group(),pts=[...Array(5)].map((_,i)=>new THREE.Vector3(Math.cos(i*1.256)*.16,Math.sin(i*1.256)*.16,(i%2)*.05));pts.push(new THREE.Vector3(.34,.21,0));
   pts.forEach((v,i)=>{const a=new THREE.Mesh(sg,atom);a.position.copy(v);a.scale.setScalar(.04);gm.add(a);const w=i==5?pts[0]:pts[(i+1)%5],s=new THREE.Mesh(stick,atom);s.position.copy(v).add(w).multiplyScalar(.5);s.scale.y=v.distanceTo(w);s.quaternion.setFromUnitVectors(up,w.clone().sub(v).normalize());gm.add(s)});
   gm.position.set(c[0],c[1],c[2]);gm.rotation.set(0,0,j*1.3);gm.userData.r=.2+j*.07;mol.add(gm)});
  let mx=0,my=0,sx=0,sy2=0;if(!MOB)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
@@ -211,7 +224,7 @@ async function init3D(){
   const sc=Math.max(.001,S.s*vh/2.6*S.op);
   pack.position.set(S.x*vw,S.y*vh+Math.sin(t*1.1)*.012*sc,0);pack.scale.setScalar(sc);
   pack.rotation.set(S.rx+sy2*.1,S.ry+sx*.45,S.rz+Math.sin(t*.7)*.014*(1-S.pod));
-  box.visible=S.box>.02;box.scale.setScalar(Math.max(.001,S.box));box.position.set(-(.2+.22*S.box),1.175*S.box,-.12);bottle.position.x=.42*S.box;bottle.position.z=.22*S.box;
+  box.visible=S.box>.02;box.scale.setScalar(Math.max(.001,S.box));box.position.set(-(.2+.25*S.box),1.175*S.box,-.12);bottle.position.x=.45*S.box;bottle.position.z=.22*S.box;
   pod.visible=S.pod>.02;pod.scale.set(S.pod,1,S.pod);
   pad.visible=S.pad>.02;pad.material.opacity=S.pad;
   mol.visible=S.mol>.02;mol.scale.setScalar(Math.max(.001,S.mol));mol.rotation.y=-S.ry-sx*.2;
@@ -223,29 +236,30 @@ async function init3D(){
 const P0={rx:0,rz:0,box:1,mol:0,pod:0,pad:0,op:1};
 const mk=o=>Object.assign({},P0,o);
 const POSE=MOB?{
- hero0:mk({x:.04,y:.225,s:.4,ry:0}),
- hero1:mk({x:.03,y:.235,s:.36,ry:-.2,rz:-.05,mol:.8}),
+ hero0:mk({x:0,y:.222,s:.362,ry:.05}),
+ hero1:mk({x:0,y:.25,s:.34,ry:-.38,rz:0,mol:1}),
  compIn:mk({x:.25,y:-1.2,s:2,ry:.1}),
  comp0:mk({x:0,y:.36,s:2,ry:0,box:0,mol:0}),
  compMid:mk({x:0,y:.2,s:1.1,ry:3.3,box:0,mol:.5}),
- comp1:mk({x:0,y:.03,s:.33,ry:6.283,box:0,mol:.5}),
- app1:mk({x:.03,y:.285,s:.27,ry:0}),
- app2:mk({x:.03,y:.285,s:.27,ry:-.35}),
- app3:mk({x:.03,y:.285,s:.27,ry:.75})
+ comp1:mk({x:0,y:-.02,s:.25,ry:6.283,box:0,mol:.7}),
+ app1:mk({x:.03,y:.29,s:.255,ry:0}),
+ app2:mk({x:.03,y:.29,s:.255,ry:-.35}),
+ app3:mk({x:.03,y:.29,s:.255,ry:.75})
 }:{
- hero0:mk({x:-.285,y:.085,s:.52,ry:0}),
- hero1:mk({x:.16,y:-.01,s:.74,ry:-.22,rz:-.07,rx:.04,mol:.85}),
- compIn:mk({x:.295,y:.3,s:2.3,ry:.1,rz:.05,box:.45}),
- comp0:mk({x:.13,y:.44,s:2.5,ry:0,box:0,mol:0}),
- compMid:mk({x:.06,y:.16,s:1.35,ry:3.3,rz:-.06,box:0,mol:.7}),
- comp1:mk({x:0,y:-.125,s:.56,ry:6.283,box:0,mol:1}),
- app1:mk({x:-.27,y:.02,s:.72,ry:0}),
- app2:mk({x:-.27,y:.02,s:.72,ry:-.35}),
- app3:mk({x:-.27,y:.02,s:.72,ry:.75}),
- diag:mk({x:-.25,y:.0,s:.72,ry:.75,pad:1}),
- adv0:mk({x:.22,y:-.035,s:.56,ry:-.1,rx:.06,pod:1}),
- adv1:mk({x:.22,y:-.035,s:.56,ry:.75,rx:.06,pod:1}),
- buy:mk({x:-.25,y:-.05,s:.6,ry:-.1,rx:.06,pod:1})
+ hero0:mk({x:-.26,y:.11,s:.495,ry:.22}),
+ hero1:mk({x:.21,y:.005,s:.66,ry:-.25,rz:0,rx:.02,mol:.85}),
+ compIn:mk({x:.41,y:.08,s:1,ry:.12,box:.4}),
+ compIn2:mk({x:.31,y:.11,s:1.08,ry:.06,box:.3}),
+ comp0:mk({x:.075,y:.18,s:1.43,ry:0,box:0,mol:.35}),
+ compMid:mk({x:0,y:-.02,s:.87,ry:3.3,box:0,mol:.8}),
+ comp1:mk({x:0,y:-.1,s:.52,ry:6.283,box:0,mol:1}),
+ app1:mk({x:-.26,y:.006,s:.607,ry:0}),
+ app2:mk({x:-.26,y:.006,s:.607,ry:-.35}),
+ app3:mk({x:-.26,y:.006,s:.607,ry:.75}),
+ diag:mk({x:-.235,y:-.005,s:.62,ry:.75,pad:.55}),
+ adv0:mk({x:.22,y:-.02,s:.555,ry:-.1,rx:.15,pod:1}),
+ adv1:mk({x:.22,y:-.02,s:.555,ry:.75,rx:.15,pod:1}),
+ buy:mk({x:-.257,y:-.02,s:.525,ry:.05,rx:.15,pod:1})
 };
 const off=(p,dy,o)=>Object.assign({},p,{y:p.y+dy},o||{});
 let anchors=[];
@@ -260,9 +274,9 @@ function drawLines(){if(MOB)return;const svg=$('#glines'),W=innerWidth,H=innerHe
   s+=`<path pathLength="1" d="M${x1},${y1} C${mx},${y1-(i?10:70)} ${mx},${y2+(i?30:-20)} ${x2},${y2}"/><circle cx="${x1}" cy="${y1}" r="3.5"/><circle cx="${x2}" cy="${y2}" r="6"/>`});svg.innerHTML=s}
 /* пунктирные линии от преимуществ к упаковке */
 let advN=0;
-function drawAdv(){if(MOB)return;const svg=$('#advlines'),W=innerWidth,H=innerHeight,p=POSE.adv0,ph=p.s*H,pw=.654*ph,px=W*(.5+p.x)-pw/2-10,py=H*(.5-p.y),sr=$('#adv').getBoundingClientRect();let s='';
+function drawAdv(){if(MOB)return;const svg=$('#benelines'),W=innerWidth,H=innerHeight,p=POSE.adv0,ph=p.s*H,pw=.654*ph,px=W*(.5+p.x)-pw/2-10,py=H*(.5-p.y),sr=$('#benefits').getBoundingClientRect();let s='';
  $$('#alist li').forEach((li,i)=>{const r=li.getBoundingClientRect(),x1=r.right-sr.left+14,y1=r.top-sr.top+r.height/2,y2=py-ph*.3+i*ph*.19,dx=px-x1;s+=`<path class="${i<advN?'on':''}" d="M${x1},${y1} C${x1+dx*.55},${y1} ${x1+dx*.45},${y2} ${px},${y2}"/>`});svg.innerHTML=s}
-function setAdv(n){if(n==advN)return;advN=n;$$('#alist li').forEach((li,i)=>li.classList.toggle('on',i<n));$$('#advlines path').forEach((pt,i)=>pt.classList.toggle('on',i<n))}
+function setAdv(n){if(n==advN)return;advN=n;$$('#alist li').forEach((li,i)=>li.classList.toggle('on',i<n));$$('#benelines path').forEach((pt,i)=>pt.classList.toggle('on',i<n))}
 
 /* ---------- сценарий по скроллу ---------- */
 const hdr=$('#hdr');
@@ -279,11 +293,11 @@ if(window.gsap&&window.ScrollTrigger){
  const flip=()=>{const t=hlogo.getBoundingClientRect(),bl=big.offsetLeft+ha.offsetLeft,bt=big.offsetTop+ha.offsetTop;return{x:t.left-bl,y:t.top-bt,s:t.width/Math.max(1,big.offsetWidth)}};
  const heroTL=gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'+=130%',pin:true,scrub:.5,invalidateOnRefresh:true,onUpdate:s=>hdr.classList.toggle('showlogo',s.progress>.5)}});
  heroTL.to(big,{x:()=>flip().x,y:()=>flip().y,scale:()=>flip().s,ease:'power2.inOut',duration:.52},0)
-  .to(big,{opacity:.5,duration:.3},.06).to(big,{opacity:0,duration:.06},.5)
+  .fromTo(big,{'--pl':1},{'--pl':0,duration:.16},0).to(big,{opacity:.5,duration:.3},.06).to(big,{opacity:0,duration:.06},.5)
   .fromTo('.h-a .tr,.h-a .mtag',{opacity:1,y:0},{opacity:0,y:-40,duration:.25},0).fromTo('.h-a .br',{opacity:1,y:0},{opacity:0,y:-24,duration:.25},.03).to('#shint',{opacity:0,duration:.2},.03)
   .fromTo('#hbg .bg',{scale:1},{scale:1.16,ease:'none',duration:1},0)
   .to('#hbg',{opacity:.3,duration:.35},.1).to('#hbg',{opacity:1,duration:.4},.55)
-  .to('#arc',{opacity:1,duration:.4},.55)
+  .fromTo('#arc',{opacity:1},{opacity:.3,duration:.3},.02)
   .to('#hb',{opacity:1,pointerEvents:'auto',duration:.01},.5).fromTo('#hb .col>*',{y:36,opacity:0},{y:0,opacity:1,stagger:.055,duration:.3,ease:'power2.out'},.5)
   .to({},{duration:.1});
  ScrollTrigger.create({start:()=>innerHeight*1.4,end:'max',onToggle:s=>s.isActive&&hdr.classList.add('showlogo')});
@@ -307,7 +321,7 @@ if(window.gsap&&window.ScrollTrigger){
   const tp=clamp((p-.36)/.32,0,1),sec=Math.round(600*(1-tp));$('#timer').textContent=`${sec/60|0}:${String(sec%60).padStart(2,'0')}`;$('#tring').style.strokeDashoffset=339.3*tp}});
  // преимущества: по одному, упаковка разворачивается
  let advST=null;
- if(!MOB)advST=ScrollTrigger.create({trigger:'#adv',start:'top top',end:'+=140%',pin:true,scrub:true,onRefresh:drawAdv,onUpdate:s=>setAdv(clamp(Math.floor((s.progress+.14)/.2),0,4))});
+ if(!MOB)advST=ScrollTrigger.create({trigger:'#benefits',start:'top top',end:'+=140%',pin:true,scrub:true,onRefresh:drawAdv,onUpdate:s=>setAdv(clamp(Math.floor((s.progress+.14)/.2),0,4))});
  else $$('#alist li').forEach(li=>ScrollTrigger.create({trigger:li,start:'top 82%',onEnter:()=>li.classList.add('on')}));
  // появления
  const rv={opacity:0,y:34},rvTo=o=>Object.assign({opacity:1,y:0,duration:.9,ease:'power3.out'},o);
@@ -321,12 +335,13 @@ if(window.gsap&&window.ScrollTrigger){
    at=(s,k)=>s.start+(s.end-s.start)*k,gone=p=>Object.assign({},p,{op:0}),max=ScrollTrigger.maxScroll(window);
   const A=[[0,P.hero0],[at(hS,.06),P.hero0],[at(hS,.72),P.hero1],[hS.end,P.hero1],[hS.end+h,off(P.hero1,1),1],[hS.end+h+2,off(P.hero1,1,{op:0})]];
   if(MOB)A.push([kS.start-h*.3,gone(P.comp0)],[at(kS,.12),P.comp0]);
-  else A.push([kS.start-h*.92,off(P.compIn,-1.3,{op:0})],[kS.start-h*.9,off(P.compIn,-1.3)],[kS.start-h*.35,P.compIn],[at(kS,.13),P.comp0]);
+  else{const aT=Math.min(top($('#aud'))+h*.1,kS.start-h*.9);A.push([aT,Object.assign({},P.compIn,{x:.72,op:0})],[aT+h*.02,Object.assign({},P.compIn,{x:.72})],[aT+h*.3,P.compIn],[kS.start-h*.3,P.compIn2],[at(kS,.1),P.comp0])}
   A.push([at(kS,.4),P.compMid],[at(kS,.6),P.comp1],[kS.end,P.comp1],[aS.start,P.app1],[at(aS,.3),P.app1],[at(aS,.4),P.app2],[at(aS,.66),P.app2],[at(aS,.78),P.app3],[aS.end,P.app3]);
   if(MOB)A.push([aS.end+h,off(P.app3,1),1],[aS.end+h+2,off(P.app3,1,{op:0})]);
   else{const vS=advST,b=top($('#buy')),bIn=off(P.buy,-1.1);
-   A.push([aS.end+h*.6,P.diag],[vS.start-h*.75,P.diag],[vS.start,P.adv0],[at(vS,.85),P.adv1],[vS.end,P.adv1],[vS.end+h,off(P.adv1,1),1],[vS.end+h+2,off(P.adv1,1,{op:0})],
-    [b-h-2,gone(bIn)],[b-h,bIn],[b,P.buy,1]);
+   if(vS.start>aS.end)A.push([aS.end+h*.6,P.diag],[vS.start-h*.75,P.diag],[vS.start,P.adv0],[at(vS,.85),P.adv1],[vS.end,P.adv1],[vS.end+h,off(P.adv1,1),1],[vS.end+h+2,off(P.adv1,1,{op:0})]);
+   else A.push([aS.end+h,off(P.app3,1),1],[aS.end+h+2,off(P.app3,1,{op:0})]);
+   A.push([b-h-2,gone(bIn)],[b-h,bIn],[b,P.buy,1]);
    if(max>b+4)A.push([max,off(P.buy,(max-b)/h),1])}
   anchors=A.sort((a,b)=>a[0]-b[0])}
  ScrollTrigger.addEventListener('refresh',buildAnchors);
@@ -335,7 +350,7 @@ if(window.gsap&&window.ScrollTrigger){
 
 /* ---------- шапка: светлая на белых секциях, активный пункт, кнопка на телефоне ---------- */
 const SECS=$$('main section'),NAV=$$('.nav a'),FB=$('#fbuy');let lastY=-1,lastSec=null;
-function navSync(){if(scrollY==lastY)return;lastY=scrollY;if(MOB)FB.classList.toggle('show',scrollY>innerHeight*1.6);const y=MOB?30:40,sec=SECS.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(!sec||sec==lastSec)return;lastSec=sec;hdr.classList.toggle('onlight',sec.classList.contains('light'));NAV.forEach(a=>a.classList.toggle('on',a.dataset.g==sec.dataset.g))}
+function navSync(){if(scrollY==lastY)return;lastY=scrollY;FB.classList.toggle('show',scrollY>innerHeight*(MOB?1.6:1.36));const y=MOB?30:40,sec=SECS.find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});if(!sec||sec==lastSec)return;lastSec=sec;hdr.classList.toggle('onlight',sec.classList.contains('light'));NAV.forEach(a=>a.classList.toggle('on',a.dataset.g==sec.dataset.g&&sec.id!='hero'))}
 
 /* ---------- цикл ---------- */
 const t0=performance.now();
