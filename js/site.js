@@ -258,7 +258,7 @@ const POSE=MOB?{
  app3:mk({x:-.26,y:.006,s:.607,ry:.75}),
  diag:mk({x:-.235,y:-.005,s:.62,ry:.75,pad:.55}),
  adv0:mk({x:.22,y:-.02,s:.555,ry:-.1,rx:.15,pod:1}),
- adv1:mk({x:.22,y:-.02,s:.555,ry:.75,rx:.15,pod:1}),
+ adv1:mk({x:.22,y:-.02,s:.555,ry:-.3,rx:.15,pod:1}),
  buy:mk({x:-.257,y:-.02,s:.525,ry:.05,rx:.15,pod:1})
 };
 const off=(p,dy,o)=>Object.assign({},p,{y:p.y+dy},o||{});
